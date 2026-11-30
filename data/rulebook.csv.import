@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cs7wipccf6o0e"
+
+[deps]
+
+files=["res://data/rulebook.aktif.translation", "res://data/rulebook.teks.translation"]
+
+source_file="res://data/rulebook.csv"
+dest_files=["res://data/rulebook.aktif.translation", "res://data/rulebook.teks.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

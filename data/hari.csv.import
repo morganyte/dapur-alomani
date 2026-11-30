@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dju4lqyehtxgd"
+
+[deps]
+
+files=["res://data/hari.tanggal.translation", "res://data/hari.kesabaran.translation", "res://data/hari.target.translation", "res://data/hari.target.translation"]
+
+source_file="res://data/hari.csv"
+dest_files=["res://data/hari.tanggal.translation", "res://data/hari.kesabaran.translation", "res://data/hari.target.translation", "res://data/hari.target.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

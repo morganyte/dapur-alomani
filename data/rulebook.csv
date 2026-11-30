@@ -1,0 +1,6 @@
+aturan_no,aktif_mulai_hari,teks_aturan
+1,1,Pesanan harus menu yang tersedia dan hanya berisi bahan makanan wajar.
+2,1,"Pembeli harus berfisik manusia normal (mata, jari, warna kulit, bayangan)."
+3,2,KTP wajib memiliki Stempel Izin Karantina yang masih berlaku pada tanggal hari ini.
+4,3,Foto KTP harus cocok dengan wajah pembeli.
+5,3,"Alamat KTP harus berada di kelurahan dalam Zona Karantina: Sukamaju, Cempakasari, Melatiwangi."

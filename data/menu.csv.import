@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://k61a7w4i25pl"
+
+[deps]
+
+files=["res://data/menu.bahan.translation", "res://data/menu.bahan.translation", "res://data/menu.bahan.translation", "res://data/menu.harga.translation"]
+
+source_file="res://data/menu.csv"
+dest_files=["res://data/menu.bahan.translation", "res://data/menu.bahan.translation", "res://data/menu.bahan.translation", "res://data/menu.harga.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
