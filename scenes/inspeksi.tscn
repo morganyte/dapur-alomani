@@ -1,6 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dvy1j576tya00"]
 
-[ext_resource type="Script" path="res://scripts/inspeksi.gd" id="1_insp"]
+[ext_resource type="Script" uid="uid://bm05dla16r81l" path="res://scripts/inspeksi.gd" id="1_insp"]
+
+[sub_resource type="StyleBoxFlat" id="SB_kesabaran"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.95, 0.7, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="SB_ktp"]
 content_margin_left = 14.0
@@ -50,18 +61,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="SB_kesabaran"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.95, 0.7, 0.2, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[node name="Inspeksi" type="Control"]
+[node name="Inspeksi" type="Control" unique_id=228502019]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,7 +70,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_insp")
 
-[node name="Latar" type="ColorRect" parent="."]
+[node name="Latar" type="ColorRect" parent="." unique_id=2082544072]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,7 +80,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.23, 0.165, 0.133, 1)
 
-[node name="Konter" type="ColorRect" parent="."]
+[node name="Konter" type="ColorRect" parent="." unique_id=1477229455]
 layout_mode = 1
 offset_top = 456.0
 offset_right = 1280.0
@@ -88,48 +88,48 @@ offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.137, 0.094, 0.075, 1)
 
-[node name="HUDKiri" type="PanelContainer" parent="."]
+[node name="HUDKiri" type="PanelContainer" parent="." unique_id=1019771427]
 layout_mode = 1
 offset_left = 16.0
 offset_top = 12.0
 offset_right = 330.0
 offset_bottom = 90.0
 
-[node name="VBox" type="VBoxContainer" parent="HUDKiri"]
+[node name="VBox" type="VBoxContainer" parent="HUDKiri" unique_id=1978288588]
 layout_mode = 2
 alignment = 1
 
-[node name="LabelUang" type="Label" parent="HUDKiri/VBox"]
+[node name="LabelUang" type="Label" parent="HUDKiri/VBox" unique_id=1731081723]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 text = "Uang: Rp0 / Rp450.000"
 
-[node name="LabelHP" type="Label" parent="HUDKiri/VBox"]
+[node name="LabelHP" type="Label" parent="HUDKiri/VBox" unique_id=1195294424]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "HP: 40 / 40"
 
-[node name="HUDTengah" type="PanelContainer" parent="."]
+[node name="HUDTengah" type="PanelContainer" parent="." unique_id=1516028459]
 layout_mode = 1
 offset_left = 470.0
 offset_top = 12.0
 offset_right = 810.0
 offset_bottom = 90.0
 
-[node name="VBox" type="VBoxContainer" parent="HUDTengah"]
+[node name="VBox" type="VBoxContainer" parent="HUDTengah" unique_id=1576689478]
 layout_mode = 2
 alignment = 1
 
-[node name="LabelHari" type="Label" parent="HUDTengah/VBox"]
+[node name="LabelHari" type="Label" parent="HUDTengah/VBox" unique_id=425432932]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 text = "Hari 1 / 3"
 horizontal_alignment = 1
 
-[node name="LabelTanggal" type="Label" parent="HUDTengah/VBox"]
+[node name="LabelTanggal" type="Label" parent="HUDTengah/VBox" unique_id=778892214]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
@@ -137,7 +137,7 @@ theme_override_font_sizes/font_size = 17
 text = "Kalender: 01-12-2026"
 horizontal_alignment = 1
 
-[node name="LabelDebug" type="Label" parent="."]
+[node name="LabelDebug" type="Label" parent="." unique_id=539989108]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 826.0
@@ -148,7 +148,7 @@ theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_font_sizes/font_size = 14
 text = "[debug]"
 
-[node name="TombolSOS" type="Button" parent="."]
+[node name="TombolSOS" type="Button" parent="." unique_id=259074237]
 unique_name_in_owner = true
 self_modulate = Color(1, 0.4, 0.4, 1)
 layout_mode = 1
@@ -159,7 +159,7 @@ offset_bottom = 90.0
 theme_override_font_sizes/font_size = 26
 text = "SOS!"
 
-[node name="TombolKTP" type="Button" parent="."]
+[node name="TombolKTP" type="Button" parent="." unique_id=1675996850]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 16.0
@@ -170,7 +170,7 @@ theme_override_font_sizes/font_size = 18
 text = "KTP
 (klik)"
 
-[node name="TombolRulebook" type="Button" parent="."]
+[node name="TombolRulebook" type="Button" parent="." unique_id=1260919393]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 16.0
@@ -181,14 +181,14 @@ theme_override_font_sizes/font_size = 18
 text = "RULEBOOK
 (klik)"
 
-[node name="Jendela" type="Panel" parent="."]
+[node name="Jendela" type="Panel" parent="." unique_id=1883098991]
 layout_mode = 1
 offset_left = 230.0
 offset_top = 100.0
 offset_right = 1000.0
 offset_bottom = 446.0
 
-[node name="Langit" type="ColorRect" parent="Jendela"]
+[node name="Langit" type="ColorRect" parent="Jendela" unique_id=540891924]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
@@ -197,7 +197,7 @@ offset_bottom = 338.0
 mouse_filter = 2
 color = Color(0.106, 0.141, 0.2, 1)
 
-[node name="Siluet" type="ColorRect" parent="Jendela"]
+[node name="Siluet" type="ColorRect" parent="Jendela" unique_id=977920471]
 layout_mode = 1
 offset_left = 40.0
 offset_top = 30.0
@@ -206,7 +206,7 @@ offset_bottom = 338.0
 mouse_filter = 2
 color = Color(0.54, 0.627, 0.71, 1)
 
-[node name="LabelSprite" type="Label" parent="Jendela/Siluet"]
+[node name="LabelSprite" type="Label" parent="Jendela/Siluet" unique_id=1920436219]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 10.0
@@ -217,40 +217,40 @@ theme_override_colors/font_color = Color(0.06, 0.09, 0.13, 1)
 theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
 
-[node name="Bubble" type="PanelContainer" parent="Jendela"]
+[node name="Bubble" type="PanelContainer" parent="Jendela" unique_id=1892479966]
 layout_mode = 1
 offset_left = 310.0
 offset_top = 24.0
 offset_right = 750.0
 offset_bottom = 204.0
 
-[node name="VBox" type="VBoxContainer" parent="Jendela/Bubble"]
+[node name="VBox" type="VBoxContainer" parent="Jendela/Bubble" unique_id=1825367277]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="LabelNama" type="Label" parent="Jendela/Bubble/VBox"]
+[node name="LabelNama" type="Label" parent="Jendela/Bubble/VBox" unique_id=407694306]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
 theme_override_font_sizes/font_size = 16
 
-[node name="LabelDialog" type="Label" parent="Jendela/Bubble/VBox"]
+[node name="LabelDialog" type="Label" parent="Jendela/Bubble/VBox" unique_id=1504588404]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
-[node name="BarKesabaran" type="ProgressBar" parent="Jendela/Bubble/VBox"]
+[node name="BarKesabaran" type="ProgressBar" parent="Jendela/Bubble/VBox" unique_id=392816353]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
+theme_override_styles/fill = SubResource("SB_kesabaran")
 max_value = 35.0
 value = 35.0
 show_percentage = false
-theme_override_styles/fill = SubResource("SB_kesabaran")
 
-[node name="TombolTangan" type="Button" parent="Jendela"]
+[node name="TombolTangan" type="Button" parent="Jendela" unique_id=238156790]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 310.0
@@ -262,38 +262,38 @@ text = "Tangan menyodorkan KTP
 (klik untuk lihat)"
 autowrap_mode = 3
 
-[node name="Poster" type="PanelContainer" parent="."]
+[node name="Poster" type="PanelContainer" parent="." unique_id=1939803067]
 layout_mode = 1
 offset_left = 1016.0
 offset_top = 110.0
 offset_right = 1264.0
 offset_bottom = 446.0
 
-[node name="VBox" type="VBoxContainer" parent="Poster"]
+[node name="VBox" type="VBoxContainer" parent="Poster" unique_id=1493146074]
 layout_mode = 2
 
-[node name="Judul" type="Label" parent="Poster/VBox"]
+[node name="Judul" type="Label" parent="Poster/VBox" unique_id=1874784510]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
 theme_override_font_sizes/font_size = 17
 text = "RESEP & HARGA"
 horizontal_alignment = 1
 
-[node name="LabelPoster" type="Label" parent="Poster/VBox"]
+[node name="LabelPoster" type="Label" parent="Poster/VBox" unique_id=1691287582]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
 
-[node name="Kompor" type="PanelContainer" parent="."]
+[node name="Kompor" type="PanelContainer" parent="." unique_id=1339041337]
 layout_mode = 1
 offset_left = 16.0
 offset_top = 470.0
 offset_right = 214.0
 offset_bottom = 704.0
 
-[node name="Label" type="Label" parent="Kompor"]
+[node name="Label" type="Label" parent="Kompor" unique_id=463531027]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.6, 0.57, 1)
 theme_override_font_sizes/font_size = 16
@@ -302,23 +302,23 @@ text = "Kompor
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bahan" type="PanelContainer" parent="."]
+[node name="Bahan" type="PanelContainer" parent="." unique_id=663941939]
 layout_mode = 1
 offset_left = 230.0
 offset_top = 470.0
 offset_right = 640.0
 offset_bottom = 704.0
 
-[node name="VBox" type="VBoxContainer" parent="Bahan"]
+[node name="VBox" type="VBoxContainer" parent="Bahan" unique_id=1002419076]
 layout_mode = 2
 
-[node name="Judul" type="Label" parent="Bahan/VBox"]
+[node name="Judul" type="Label" parent="Bahan/VBox" unique_id=301507429]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "BAHAN (klik untuk pilih / batal)"
 horizontal_alignment = 1
 
-[node name="GridBahan" type="GridContainer" parent="Bahan/VBox"]
+[node name="GridBahan" type="GridContainer" parent="Bahan/VBox" unique_id=1104631243]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -326,24 +326,24 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 3
 
-[node name="Piring" type="PanelContainer" parent="."]
+[node name="Piring" type="PanelContainer" parent="." unique_id=1738744395]
 layout_mode = 1
 offset_left = 656.0
 offset_top = 470.0
 offset_right = 1000.0
 offset_bottom = 704.0
 
-[node name="VBox" type="VBoxContainer" parent="Piring"]
+[node name="VBox" type="VBoxContainer" parent="Piring" unique_id=1070238312]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Judul" type="Label" parent="Piring/VBox"]
+[node name="Judul" type="Label" parent="Piring/VBox" unique_id=1661408220]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "PIRING (3 bahan)"
 horizontal_alignment = 1
 
-[node name="LabelPiring" type="Label" parent="Piring/VBox"]
+[node name="LabelPiring" type="Label" parent="Piring/VBox" unique_id=1176770935]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -352,14 +352,14 @@ text = "[ - ]  [ - ]  [ - ]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelPiringInfo" type="Label" parent="Piring/VBox"]
+[node name="LabelPiringInfo" type="Label" parent="Piring/VBox" unique_id=94182345]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
-[node name="TombolSajikan" type="Button" parent="Piring/VBox"]
+[node name="TombolSajikan" type="Button" parent="Piring/VBox" unique_id=491953604]
 unique_name_in_owner = true
 self_modulate = Color(0.55, 1, 0.55, 1)
 custom_minimum_size = Vector2(0, 52)
@@ -367,14 +367,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "SAJIKAN"
 
-[node name="Wajan" type="PanelContainer" parent="."]
+[node name="Wajan" type="PanelContainer" parent="." unique_id=1326704400]
 layout_mode = 1
 offset_left = 1016.0
 offset_top = 470.0
 offset_right = 1264.0
 offset_bottom = 704.0
 
-[node name="Label" type="Label" parent="Wajan"]
+[node name="Label" type="Label" parent="Wajan" unique_id=299623925]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.6, 0.57, 1)
 theme_override_font_sizes/font_size = 16
@@ -383,7 +383,7 @@ text = "Wajan
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelKTP" type="PanelContainer" parent="."]
+[node name="PanelKTP" type="PanelContainer" parent="." unique_id=1702550130]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -393,15 +393,15 @@ offset_right = 1000.0
 offset_bottom = 712.0
 theme_override_styles/panel = SubResource("SB_ktp")
 
-[node name="HBox" type="HBoxContainer" parent="PanelKTP"]
+[node name="HBox" type="HBoxContainer" parent="PanelKTP" unique_id=23436687]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Foto" type="PanelContainer" parent="PanelKTP/HBox"]
+[node name="Foto" type="PanelContainer" parent="PanelKTP/HBox" unique_id=1774949945]
 custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
 
-[node name="LabelKTPFoto" type="Label" parent="PanelKTP/HBox/Foto"]
+[node name="LabelKTPFoto" type="Label" parent="PanelKTP/HBox/Foto" unique_id=547293722]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
@@ -409,35 +409,35 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="VBox" type="VBoxContainer" parent="PanelKTP/HBox"]
+[node name="VBox" type="VBoxContainer" parent="PanelKTP/HBox" unique_id=1692396879]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Judul" type="Label" parent="PanelKTP/HBox/VBox"]
+[node name="Judul" type="Label" parent="PanelKTP/HBox/VBox" unique_id=1746396056]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "KARTU TANDA PENDUDUK — ZONA KARANTINA"
 
-[node name="LabelKTPData" type="Label" parent="PanelKTP/HBox/VBox"]
+[node name="LabelKTPData" type="Label" parent="PanelKTP/HBox/VBox" unique_id=1452731529]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 18
 
-[node name="LabelStempel" type="Label" parent="PanelKTP/HBox/VBox"]
+[node name="LabelStempel" type="Label" parent="PanelKTP/HBox/VBox" unique_id=1097844493]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
 theme_override_font_sizes/font_size = 19
 
-[node name="TombolTutupKTP" type="Button" parent="PanelKTP/HBox/VBox"]
+[node name="TombolTutupKTP" type="Button" parent="PanelKTP/HBox/VBox" unique_id=523995978]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Tutup"
 
-[node name="PanelRulebook" type="PanelContainer" parent="."]
+[node name="PanelRulebook" type="PanelContainer" parent="." unique_id=667216381]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -447,29 +447,29 @@ offset_right = 1000.0
 offset_bottom = 712.0
 theme_override_styles/panel = SubResource("SB_rulebook")
 
-[node name="VBox" type="VBoxContainer" parent="PanelRulebook"]
+[node name="VBox" type="VBoxContainer" parent="PanelRulebook" unique_id=112244591]
 layout_mode = 2
 
-[node name="Judul" type="Label" parent="PanelRulebook/VBox"]
+[node name="Judul" type="Label" parent="PanelRulebook/VBox" unique_id=1151704892]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
 theme_override_font_sizes/font_size = 16
 text = "RULEBOOK"
 
-[node name="LabelRulebook" type="Label" parent="PanelRulebook/VBox"]
+[node name="LabelRulebook" type="Label" parent="PanelRulebook/VBox" unique_id=1716994000]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 
-[node name="TombolTutupRulebook" type="Button" parent="PanelRulebook/VBox"]
+[node name="TombolTutupRulebook" type="Button" parent="PanelRulebook/VBox" unique_id=1620694582]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Tutup"
 
-[node name="Overlay" type="Control" parent="."]
+[node name="Overlay" type="Control" parent="." unique_id=242950124]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -478,7 +478,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Redup" type="ColorRect" parent="Overlay"]
+[node name="Redup" type="ColorRect" parent="Overlay" unique_id=850903034]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -487,7 +487,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Papan" type="PanelContainer" parent="Overlay"]
+[node name="Papan" type="PanelContainer" parent="Overlay" unique_id=146111281]
 layout_mode = 1
 offset_left = 290.0
 offset_top = 150.0
@@ -495,12 +495,12 @@ offset_right = 990.0
 offset_bottom = 570.0
 theme_override_styles/panel = SubResource("SB_papan")
 
-[node name="VBox" type="VBoxContainer" parent="Overlay/Papan"]
+[node name="VBox" type="VBoxContainer" parent="Overlay/Papan" unique_id=459727907]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="LabelPapan" type="Label" parent="Overlay/Papan/VBox"]
+[node name="LabelPapan" type="Label" parent="Overlay/Papan/VBox" unique_id=660284683]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -509,7 +509,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="TombolLanjut" type="Button" parent="Overlay/Papan/VBox"]
+[node name="TombolLanjut" type="Button" parent="Overlay/Papan/VBox" unique_id=1656725150]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 56)
 layout_mode = 2
