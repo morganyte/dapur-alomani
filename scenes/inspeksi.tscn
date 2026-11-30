@@ -1,0 +1,518 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/inspeksi.gd" id="1_insp"]
+
+[sub_resource type="StyleBoxFlat" id="SB_ktp"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.12, 0.2, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.85, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_rulebook"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.2, 0.15, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_papan"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.16, 0.14, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_kesabaran"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.95, 0.7, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Inspeksi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_insp")
+
+[node name="Latar" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.23, 0.165, 0.133, 1)
+
+[node name="Konter" type="ColorRect" parent="."]
+layout_mode = 1
+offset_top = 456.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.137, 0.094, 0.075, 1)
+
+[node name="HUDKiri" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 330.0
+offset_bottom = 90.0
+
+[node name="VBox" type="VBoxContainer" parent="HUDKiri"]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelUang" type="Label" parent="HUDKiri/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Uang: Rp0 / Rp450.000"
+
+[node name="LabelHP" type="Label" parent="HUDKiri/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "HP: 40 / 40"
+
+[node name="HUDTengah" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 470.0
+offset_top = 12.0
+offset_right = 810.0
+offset_bottom = 90.0
+
+[node name="VBox" type="VBoxContainer" parent="HUDTengah"]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelHari" type="Label" parent="HUDTengah/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Hari 1 / 3"
+horizontal_alignment = 1
+
+[node name="LabelTanggal" type="Label" parent="HUDTengah/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+text = "Kalender: 01-12-2026"
+horizontal_alignment = 1
+
+[node name="LabelDebug" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 826.0
+offset_top = 36.0
+offset_right = 1100.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "[debug]"
+
+[node name="TombolSOS" type="Button" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(1, 0.4, 0.4, 1)
+layout_mode = 1
+offset_left = 1110.0
+offset_top = 12.0
+offset_right = 1264.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 26
+text = "SOS!"
+
+[node name="TombolKTP" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 16.0
+offset_top = 110.0
+offset_right = 214.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 18
+text = "KTP
+(klik)"
+
+[node name="TombolRulebook" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 16.0
+offset_top = 286.0
+offset_right = 214.0
+offset_bottom = 446.0
+theme_override_font_sizes/font_size = 18
+text = "RULEBOOK
+(klik)"
+
+[node name="Jendela" type="Panel" parent="."]
+layout_mode = 1
+offset_left = 230.0
+offset_top = 100.0
+offset_right = 1000.0
+offset_bottom = 446.0
+
+[node name="Langit" type="ColorRect" parent="Jendela"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 762.0
+offset_bottom = 338.0
+mouse_filter = 2
+color = Color(0.106, 0.141, 0.2, 1)
+
+[node name="Siluet" type="ColorRect" parent="Jendela"]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 290.0
+offset_bottom = 338.0
+mouse_filter = 2
+color = Color(0.54, 0.627, 0.71, 1)
+
+[node name="LabelSprite" type="Label" parent="Jendela/Siluet"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 240.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.06, 0.09, 0.13, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Bubble" type="PanelContainer" parent="Jendela"]
+layout_mode = 1
+offset_left = 310.0
+offset_top = 24.0
+offset_right = 750.0
+offset_bottom = 204.0
+
+[node name="VBox" type="VBoxContainer" parent="Jendela/Bubble"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LabelNama" type="Label" parent="Jendela/Bubble/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelDialog" type="Label" parent="Jendela/Bubble/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="BarKesabaran" type="ProgressBar" parent="Jendela/Bubble/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+max_value = 35.0
+value = 35.0
+show_percentage = false
+theme_override_styles/fill = SubResource("SB_kesabaran")
+
+[node name="TombolTangan" type="Button" parent="Jendela"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 310.0
+offset_top = 220.0
+offset_right = 620.0
+offset_bottom = 322.0
+theme_override_font_sizes/font_size = 16
+text = "Tangan menyodorkan KTP
+(klik untuk lihat)"
+autowrap_mode = 3
+
+[node name="Poster" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 1016.0
+offset_top = 110.0
+offset_right = 1264.0
+offset_bottom = 446.0
+
+[node name="VBox" type="VBoxContainer" parent="Poster"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Poster/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+text = "RESEP & HARGA"
+horizontal_alignment = 1
+
+[node name="LabelPoster" type="Label" parent="Poster/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Kompor" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 470.0
+offset_right = 214.0
+offset_bottom = 704.0
+
+[node name="Label" type="Label" parent="Kompor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.6, 0.57, 1)
+theme_override_font_sizes/font_size = 16
+text = "Kompor
+(dekorasi)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bahan" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 230.0
+offset_top = 470.0
+offset_right = 640.0
+offset_bottom = 704.0
+
+[node name="VBox" type="VBoxContainer" parent="Bahan"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Bahan/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "BAHAN (klik untuk pilih / batal)"
+horizontal_alignment = 1
+
+[node name="GridBahan" type="GridContainer" parent="Bahan/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Piring" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 656.0
+offset_top = 470.0
+offset_right = 1000.0
+offset_bottom = 704.0
+
+[node name="VBox" type="VBoxContainer" parent="Piring"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Judul" type="Label" parent="Piring/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "PIRING (3 bahan)"
+horizontal_alignment = 1
+
+[node name="LabelPiring" type="Label" parent="Piring/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "[ - ]  [ - ]  [ - ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPiringInfo" type="Label" parent="Piring/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="TombolSajikan" type="Button" parent="Piring/VBox"]
+unique_name_in_owner = true
+self_modulate = Color(0.55, 1, 0.55, 1)
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SAJIKAN"
+
+[node name="Wajan" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 1016.0
+offset_top = 470.0
+offset_right = 1264.0
+offset_bottom = 704.0
+
+[node name="Label" type="Label" parent="Wajan"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.6, 0.57, 1)
+theme_override_font_sizes/font_size = 16
+text = "Wajan
+(dekorasi)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelKTP" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 230.0
+offset_top = 456.0
+offset_right = 1000.0
+offset_bottom = 712.0
+theme_override_styles/panel = SubResource("SB_ktp")
+
+[node name="HBox" type="HBoxContainer" parent="PanelKTP"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Foto" type="PanelContainer" parent="PanelKTP/HBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+
+[node name="LabelKTPFoto" type="Label" parent="PanelKTP/HBox/Foto"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VBox" type="VBoxContainer" parent="PanelKTP/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Judul" type="Label" parent="PanelKTP/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "KARTU TANDA PENDUDUK — ZONA KARANTINA"
+
+[node name="LabelKTPData" type="Label" parent="PanelKTP/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="LabelStempel" type="Label" parent="PanelKTP/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 19
+
+[node name="TombolTutupKTP" type="Button" parent="PanelKTP/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Tutup"
+
+[node name="PanelRulebook" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 230.0
+offset_top = 456.0
+offset_right = 1000.0
+offset_bottom = 712.0
+theme_override_styles/panel = SubResource("SB_rulebook")
+
+[node name="VBox" type="VBoxContainer" parent="PanelRulebook"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="PanelRulebook/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "RULEBOOK"
+
+[node name="LabelRulebook" type="Label" parent="PanelRulebook/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="TombolTutupRulebook" type="Button" parent="PanelRulebook/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Tutup"
+
+[node name="Overlay" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Redup" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Papan" type="PanelContainer" parent="Overlay"]
+layout_mode = 1
+offset_left = 290.0
+offset_top = 150.0
+offset_right = 990.0
+offset_bottom = 570.0
+theme_override_styles/panel = SubResource("SB_papan")
+
+[node name="VBox" type="VBoxContainer" parent="Overlay/Papan"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LabelPapan" type="Label" parent="Overlay/Papan/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TombolLanjut" type="Button" parent="Overlay/Papan/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Lanjut >"

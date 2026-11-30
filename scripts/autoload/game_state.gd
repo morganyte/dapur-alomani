@@ -1,28 +1,114 @@
 extends Node
+## GameState — data global Dapur Alomani (autoload).
+## Menyimpan uang, hitungan kesalahan, data CSV, dan logika ending sesuai GDD v7.
 
-const TARGET_TABUNGAN := 150000
+# --- Ekonomi & aturan (GDD v7) ---
+const TARGET_DEREK := 450000
 const BATAS_KESALAHAN := 3
 const HP_MAKS := 40
+const JUMLAH_HARI := 3
+const BAYAR_SALAH_BAHAN := 10000
+const BONUS_KALAHKAN := 30000
+const DENDA_SALAH_TUDUH := 25000
 
+# --- State permainan ---
 var hari := 1
 var uang := 0
 var alomani_lolos := 0
 var salah_tuduh := 0
 var hp := HP_MAKS
 
+# --- Data dari res://data/*.csv ---
+var pembeli: Array[Dictionary] = []
+var rulebook: Array[Dictionary] = []
+var info_hari := {}   # hari (int) -> baris hari.csv
+var menu := {}        # nama menu -> baris menu.csv
+var kelurahan := {}   # nama kelurahan -> "dalam" / "luar"
+
 var _awal_hari := {}  # snapshot untuk Game Over "Coba Lagi Hari Ini"
 
+
+func _ready() -> void:
+	muat_data()
+	reset_game()
+
+
+# ---------------------------------------------------------------- Data
+func muat_data() -> void:
+	pembeli = load_csv("res://data/pembeli.csv")
+	rulebook = load_csv("res://data/rulebook.csv")
+	for r in load_csv("res://data/hari.csv"):
+		info_hari[int(r["hari"])] = r
+	for r in load_csv("res://data/menu.csv"):
+		menu[r["menu"]] = r
+	for r in load_csv("res://data/kelurahan.csv"):
+		kelurahan[r["kelurahan"]] = r["zona"]
+
+
+func load_csv(path: String) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		push_error("Gagal membuka %s (cek Import As = Keep File)" % path)
+		return rows
+	var header := f.get_csv_line()
+	while not f.eof_reached():
+		var line := f.get_csv_line()
+		if line.size() < header.size():
+			continue  # baris kosong di akhir file
+		var row := {}
+		for i in header.size():
+			row[header[i]] = line[i]
+		rows.append(row)
+	return rows
+
+
+func pembeli_hari(h: int) -> Array[Dictionary]:
+	var hasil: Array[Dictionary] = []
+	for p in pembeli:
+		if int(p["hari"]) == h:
+			hasil.append(p)
+	hasil.sort_custom(func(a, b): return int(a["urutan"]) < int(b["urutan"]))
+	return hasil
+
+
+func aturan_aktif(h: int) -> Array[Dictionary]:
+	var hasil: Array[Dictionary] = []
+	for a in rulebook:
+		if int(a["aktif_mulai_hari"]) <= h:
+			hasil.append(a)
+	return hasil
+
+
+func tanggal_hari(h: int) -> String:
+	return info_hari[h]["tanggal_ingame"] if info_hari.has(h) else ""
+
+
+func kesabaran_hari(h: int) -> float:
+	return float(info_hari[h]["kesabaran_detik"]) if info_hari.has(h) else 30.0
+
+
+func harga_menu(nama_menu: String) -> int:
+	return int(menu[nama_menu]["harga"]) if menu.has(nama_menu) else 0
+
+
+func is_alomani(p: Dictionary) -> bool:
+	return p["tipe"] == "alomani"
+
+
+# ---------------------------------------------------------------- Alur hari
 func reset_game() -> void:
-	hari = 1
 	uang = 0
 	alomani_lolos = 0
 	salah_tuduh = 0
 	mulai_hari(1)
 
+
 func mulai_hari(h: int) -> void:
 	hari = h
 	hp = HP_MAKS
 	_awal_hari = {"uang": uang, "lolos": alomani_lolos, "tuduh": salah_tuduh}
+
 
 func ulang_hari() -> void:
 	uang = _awal_hari["uang"]
@@ -30,10 +116,27 @@ func ulang_hari() -> void:
 	salah_tuduh = _awal_hari["tuduh"]
 	hp = HP_MAKS
 
+
 func total_kesalahan() -> int:
 	return alomani_lolos + salah_tuduh
+
 
 func tentukan_ending() -> String:
 	if total_kesalahan() > BATAS_KESALAHAN:
 		return "2A" if alomani_lolos >= salah_tuduh else "2B"  # seri -> 2A
-	return "1" if uang >= TARGET_TABUNGAN else "2C"
+	return "1" if uang >= TARGET_DEREK else "2C"
+
+
+# ---------------------------------------------------------------- Format teks
+func rupiah(n: int) -> String:
+	var s := str(absi(n))
+	var hasil := ""
+	while s.length() > 3:
+		hasil = "." + s.substr(s.length() - 3) + hasil
+		s = s.substr(0, s.length() - 3)
+	return ("-" if n < 0 else "") + "Rp" + s + hasil
+
+
+func format_tanggal(iso: String) -> String:
+	var p := iso.split("-")
+	return "%s-%s-%s" % [p[2], p[1], p[0]] if p.size() == 3 else iso
