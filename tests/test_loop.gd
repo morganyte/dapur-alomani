@@ -22,17 +22,33 @@ func _ready() -> void:
 	# 3 salah tuduh, sisanya benar -> 430rb -> 2C
 	var dituduh := {"H1-01": true, "H2-01": true, "H3-01": true}
 	await _main("tuduh_3", func(p): return "sos" if p["tipe"] == "alomani" or dituduh.has(p["id"]) else "racik", "2C", 430000)
+	# Game Over di battle pertama (HP dibuat 1) -> Hari 1 diulang -> tetap bisa Ending 1 Rp620rb
+	await _main("game_over_lalu_ulang", alomani_sos, "1", 620000, true)
 	print("RINGKASAN TES: %s" % ("SEMUA LULUS" if gagal == 0 else "%d GAGAL" % gagal))
 	get_tree().quit(gagal)
 
 
-func _main(nama: String, strategi: Callable, ending_harapan: String, uang_harapan: int) -> void:
+func _main(nama: String, strategi: Callable, ending_harapan: String, uang_harapan: int, paksa_kalah := false) -> void:
 	var s := InspeksiScene.instantiate()
+	s.jeda_battle = 0.0
+	var sudah_kalah := false
+	var jumlah_battle := 0
 	add_child(s)
 	await get_tree().process_frame
 	var langkah := 0
 	while s.fase != s.Fase.ENDING and langkah < 500:
 		langkah += 1
+		if s.fase == s.Fase.BATTLE:
+			var b = s.battle_aktif
+			if paksa_kalah and not sudah_kalah:
+				sudah_kalah = true
+				GameState.hp = 1
+				b.get_node("%TombolLempar").pressed.emit()
+			else:
+				b.get_node("%TombolPukul").pressed.emit()
+			continue
+		if s.fase == s.Fase.GAME_OVER:
+			print("   (game over terjadi, hari %d diulang)" % GameState.hari)
 		if s.fase == s.Fase.INSPEKSI:
 			var p: Dictionary = s.antrean[s.indeks]
 			match strategi.call(p):

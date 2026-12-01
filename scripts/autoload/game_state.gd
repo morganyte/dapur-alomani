@@ -11,12 +11,21 @@ const BAYAR_SALAH_BAHAN := 10000
 const BONUS_KALAHKAN := 30000
 const DENDA_SALAH_TUDUH := 25000
 
+# --- Battle (baseline GDD v7, di-balance Abdan) ---
+const DMG_PUKUL := 8
+const DMG_LEMPAR := 4
+const HEAL_MAKANAN := 12
+const STOK_MAKANAN_MAKS := 2
+const HP_ALOMANI := {1: 20, 2: 22, 3: 24}
+const SERANGAN_ALOMANI := {1: 5, 2: 6, 3: 6}
+
 # --- State permainan ---
 var hari := 1
 var uang := 0
 var alomani_lolos := 0
 var salah_tuduh := 0
 var hp := HP_MAKS
+var stok_makanan := STOK_MAKANAN_MAKS
 
 # --- Data dari res://data/*.csv ---
 var pembeli: Array[Dictionary] = []
@@ -92,6 +101,14 @@ func harga_menu(nama_menu: String) -> int:
 	return int(menu[nama_menu]["harga"]) if menu.has(nama_menu) else 0
 
 
+func hp_alomani(h: int) -> int:
+	return HP_ALOMANI.get(h, 20)
+
+
+func serangan_alomani(h: int) -> int:
+	return SERANGAN_ALOMANI.get(h, 5)
+
+
 func is_alomani(p: Dictionary) -> bool:
 	return p["tipe"] == "alomani"
 
@@ -107,6 +124,7 @@ func reset_game() -> void:
 func mulai_hari(h: int) -> void:
 	hari = h
 	hp = HP_MAKS
+	stok_makanan = STOK_MAKANAN_MAKS
 	_awal_hari = {"uang": uang, "lolos": alomani_lolos, "tuduh": salah_tuduh}
 
 
@@ -115,6 +133,7 @@ func ulang_hari() -> void:
 	alomani_lolos = _awal_hari["lolos"]
 	salah_tuduh = _awal_hari["tuduh"]
 	hp = HP_MAKS
+	stok_makanan = STOK_MAKANAN_MAKS
 
 
 func total_kesalahan() -> int:

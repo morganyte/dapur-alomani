@@ -3,11 +3,11 @@ extends Control
 ## Alur: Briefing hari -> tiap pembeli: inspeksi -> (SOS) atau (pilih 3 bahan -> SAJIKAN)
 ##       -> hasil -> ... -> Laporan Akhir Hari -> hari berikutnya -> Ending.
 ## Visual masih placeholder: kotak & teks. Nanti diganti aset Rakan (Siluet -> sprite modular, dll.).
-##
-## TODO task berikutnya:
-##   [F6] SOS ke Alomani -> ganti _battle_placeholder() dengan scene battle turn-based.
+## SOS ke Alomani membuka scene battle (scenes/battle.tscn).
 
-enum Fase { BRIEFING, INSPEKSI, HASIL, LAPORAN, ENDING }
+enum Fase { BRIEFING, INSPEKSI, HASIL, LAPORAN, ENDING, BATTLE, GAME_OVER }
+
+const BattleScene := preload("res://scenes/battle.tscn")
 
 const DEBUG := true  # tampilkan hitungan kesalahan untuk testing. Set false sebelum submit!
 
@@ -36,6 +36,8 @@ var statistik := {}
 var piring: Array[String] = []
 var sisa_kesabaran := 0.0
 var tombol_bahan := {}  # nama bahan -> Button
+var jeda_battle := 0.8  # tes otomatis mengisi 0
+var battle_aktif: Node = null
 
 
 func _ready() -> void:
@@ -127,6 +129,7 @@ func _tampilkan_papan(f: Fase, teks: String) -> void:
 	%PanelKTP.visible = false
 	%PanelRulebook.visible = false
 	%LabelPapan.text = teks
+	%TombolLanjut.text = "Coba lagi hari ini" if f == Fase.GAME_OVER else "Lanjut >"
 	%Overlay.visible = true
 	_perbarui_hud()
 
@@ -173,7 +176,7 @@ func _on_sos() -> void:
 		return
 	var p: Dictionary = antrean[indeks]
 	if GameState.is_alomani(p):
-		_battle_placeholder(p)
+		_mulai_battle(p)
 	else:
 		GameState.salah_tuduh += 1
 		GameState.uang -= GameState.DENDA_SALAH_TUDUH
@@ -189,12 +192,33 @@ func _on_kesabaran_habis() -> void:
 	_tampilkan_papan(Fase.HASIL, "%s kelamaan menunggu dan pergi. Rp0." % p["nama"])
 
 
-## [F6] Placeholder: battle selalu menang.
-func _battle_placeholder(p: Dictionary) -> void:
-	GameState.uang += GameState.BONUS_KALAHKAN
-	statistik["dikalahkan"] += 1
-	_tampilkan_papan(Fase.HASIL, "SOS! %s ternyata ALOMANI dan berhasil diusir pakai wajan! +%s\n(placeholder: battle turn-based menyusul)" % [
-		p["nama"], GameState.rupiah(GameState.BONUS_KALAHKAN)])
+func _mulai_battle(p: Dictionary) -> void:
+	fase = Fase.BATTLE
+	%PanelKTP.visible = false
+	%PanelRulebook.visible = false
+	battle_aktif = BattleScene.instantiate()
+	battle_aktif.jeda = jeda_battle
+	battle_aktif.siapkan(p)
+	battle_aktif.selesai.connect(_on_battle_selesai.bind(p))
+	add_child(battle_aktif)
+
+
+func _on_battle_selesai(menang: bool, p: Dictionary) -> void:
+	battle_aktif.queue_free()
+	battle_aktif = null
+	if menang:
+		GameState.uang += GameState.BONUS_KALAHKAN
+		statistik["dikalahkan"] += 1
+		_tampilkan_papan(Fase.HASIL, "%s ternyata ALOMANI dan berhasil diusir pakai peralatan dapur!
+Bonus rampasan +%s
+HP tersisa: %d / %d" % [
+			p["nama"], GameState.rupiah(GameState.BONUS_KALAHKAN), GameState.hp, GameState.HP_MAKS])
+	else:
+		_kosongkan_pembeli()
+		_tampilkan_papan(Fase.GAME_OVER, "GAME OVER — Dimakan Alomani
+
+Bang Jaka tumbang di Hari %d.
+Hari ini diulang dari awal (uang & kesalahan kembali seperti pagi tadi)." % GameState.hari)
 
 
 func _on_lanjut() -> void:
@@ -216,6 +240,9 @@ func _on_lanjut() -> void:
 		Fase.ENDING:
 			GameState.reset_game()
 			_mulai_hari(1)
+		Fase.GAME_OVER:
+			GameState.ulang_hari()
+			_mulai_hari(GameState.hari)
 
 
 func _tampilkan_laporan() -> void:
