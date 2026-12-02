@@ -3,7 +3,7 @@ extends Node
 ## Menyimpan uang, hitungan kesalahan, data CSV, dan logika ending sesuai GDD v7.
 
 # --- Ekonomi & aturan (GDD v7) ---
-const TARGET_DEREK := 450000
+const TARGET_DEREK := 400000
 const BATAS_KESALAHAN := 3
 const HP_MAKS := 40
 const JUMLAH_HARI := 3
