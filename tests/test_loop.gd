@@ -19,9 +19,9 @@ func _ready() -> void:
 	await _main("bahan_salah", func(p): return "sos" if p["tipe"] == "alomani" else "salah", "2C", 340000)
 	# Semua dibiarkan sampai kesabaran habis -> 8 Alomani lolos, uang 0 -> 2A
 	await _main("diamkan", func(_p): return "diam", "2A", 0)
-	# 3 salah tuduh, sisanya benar -> 430rb -> 2C
+	# 3 salah tuduh, sisanya benar -> 430rb -> Ending 1 (target Rp400rb, spesifikasi final Abdan)
 	var dituduh := {"H1-01": true, "H2-01": true, "H3-01": true}
-	await _main("tuduh_3", func(p): return "sos" if p["tipe"] == "alomani" or dituduh.has(p["id"]) else "racik", "2C", 430000)
+	await _main("tuduh_3", func(p): return "sos" if p["tipe"] == "alomani" or dituduh.has(p["id"]) else "racik", "1", 430000)
 	# Game Over di battle pertama (HP dibuat 1) -> Hari 1 diulang -> tetap bisa Ending 1 Rp620rb
 	await _main("game_over_lalu_ulang", alomani_sos, "1", 620000, true)
 	print("RINGKASAN TES: %s" % ("SEMUA LULUS" if gagal == 0 else "%d GAGAL" % gagal))
@@ -48,7 +48,9 @@ func _main(nama: String, strategi: Callable, ending_harapan: String, uang_harapa
 				b.get_node("%TombolPukul").pressed.emit()
 			continue
 		if s.fase == s.Fase.GAME_OVER:
-			print("   (game over terjadi, hari %d diulang)" % GameState.hari)
+			print("   (game over: \"%s\", hari %d diulang)" % [s.get_node("%LabelJudulAkhir").text, GameState.hari])
+			s.get_node("%TombolAkhirUtama").pressed.emit()
+			continue
 		if s.fase == s.Fase.INSPEKSI:
 			var p: Dictionary = s.antrean[s.indeks]
 			match strategi.call(p):
@@ -72,7 +74,7 @@ func _main(nama: String, strategi: Callable, ending_harapan: String, uang_harapa
 	var ok := ending == ending_harapan and GameState.uang == uang_harapan
 	print("[%s] %s ending=%s uang=%s lolos=%d tuduh=%d | layar: %s" % [
 		"LULUS" if ok else "GAGAL", nama, ending, GameState.rupiah(GameState.uang),
-		GameState.alomani_lolos, GameState.salah_tuduh, s.get_node("%LabelPapan").text.split("\n")[0]])
+		GameState.alomani_lolos, GameState.salah_tuduh, s.get_node("%LabelJudulAkhir").text])
 	if not ok:
 		gagal += 1
 	s.queue_free()

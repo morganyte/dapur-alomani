@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/settings.gd" id="e1"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("e1")
+
+[node name="Redup" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 380.0
+offset_top = 190.0
+offset_right = 900.0
+offset_bottom = 510.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Judul" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+horizontal_alignment = 1
+
+[node name="BarisBGM" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelBGM" type="Label" parent="Panel/VBox/BarisBGM"]
+layout_mode = 2
+text = "Musik (BGM)"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(170, 0)
+
+[node name="SliderBGM" type="HSlider" parent="Panel/VBox/BarisBGM"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="LabelNilaiBGM" type="Label" parent="Panel/VBox/BarisBGM"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+horizontal_alignment = 2
+custom_minimum_size = Vector2(60, 0)
+
+[node name="BarisSFX" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelSFX" type="Label" parent="Panel/VBox/BarisSFX"]
+layout_mode = 2
+text = "Efek Suara (SFX)"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(170, 0)
+
+[node name="SliderSFX" type="HSlider" parent="Panel/VBox/BarisSFX"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="LabelNilaiSFX" type="Label" parent="Panel/VBox/BarisSFX"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+horizontal_alignment = 2
+custom_minimum_size = Vector2(60, 0)
+
+[node name="TombolKembali" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "KEMBALI"
+theme_override_font_sizes/font_size = 22
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(200, 50)

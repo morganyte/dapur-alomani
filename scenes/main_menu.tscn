@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="e1"]
+[ext_resource type="Texture2D" path="res://art/bg/bg_menu.png" id="e2"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("e1")
+
+[node name="Latar" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("e2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Gelap" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.05, 0.35)
+
+[node name="LabelJudul" type="Label" parent="."]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 105.0
+offset_right = 1280.0
+offset_bottom = 205.0
+text = "DAPUR ALOMANI"
+theme_override_font_sizes/font_size = 76
+theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+theme_override_constants/outline_size = 12
+horizontal_alignment = 1
+
+[node name="LabelSub" type="Label" parent="."]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 205.0
+offset_right = 1280.0
+offset_bottom = 245.0
+text = "(Midnight Diner: Anomaly)"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.957, 0.945, 0.910, 1.0)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 500.0
+offset_top = 320.0
+offset_right = 780.0
+offset_bottom = 570.0
+theme_override_constants/separation = 18
+
+[node name="TombolPlay" type="Button" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PLAY"
+theme_override_font_sizes/font_size = 26
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 60)
+
+[node name="TombolSettings" type="Button" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 26
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 60)
+
+[node name="TombolQuit" type="Button" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+theme_override_font_sizes/font_size = 26
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 60)
+
+[node name="LabelKredit" type="Label" parent="."]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 680.0
+offset_right = 1280.0
+offset_bottom = 710.0
+text = "Tim Dapur Alomani  •  Gamevidia — Arkavidia 11.0"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.9, 0.88, 0.8, 0.7)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1

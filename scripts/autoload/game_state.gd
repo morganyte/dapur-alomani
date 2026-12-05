@@ -146,6 +146,21 @@ func tentukan_ending() -> String:
 	return "1" if uang >= TARGET_DEREK else "2C"
 
 
+# ---------------------------------------------------------------- Aset karakter (Rakan)
+## Karakter = base_0N (badan + warna kulit, pasangan head_0N) + baju (body_0X) + kepala (head_0N).
+## Semua part sudah dinormalisasi ke frame yang sama (512x683), jadi tinggal ditumpuk.
+func tekstur_karakter(nama: String) -> Texture2D:
+	var path := "res://art/characters/%s.png" % nama
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+func pasang_karakter(base: TextureRect, baju: TextureRect, kepala: TextureRect, p: Dictionary) -> void:
+	var no: String = str(p["wajah_id"]).right(2)  # head_03 -> "03"
+	base.texture = tekstur_karakter("base_" + no)
+	baju.texture = tekstur_karakter(p["baju_id"])
+	kepala.texture = tekstur_karakter(p["wajah_id"])
+
+
 # ---------------------------------------------------------------- Format teks
 func rupiah(n: int) -> String:
 	var s := str(absi(n))
