@@ -5,7 +5,7 @@ extends Control
 const PANEL := [
 	{
 		"gambar": "res://art/prolog/prolog_1.png",
-		"teks": "Malam makin larut saat Bang Jaka tancap gas bawa food truck-nya nyari lapak baru—saking ngantuknya, dia nggak sadar baru aja ngelewatin plang besar: 'AWAS ZONA KARANTINA WABAH ALOMANI'.",
+		"teks": "Malam makin larut saat Bang Jaka tancap gas bawa food truck-nya nyari lapak baru. Saking ngantuknya, dia nggak sadar baru aja ngelewatin plang besar: 'AWAS ZONA KARANTINA WABAH ALOMANI'.",
 	},
 	{
 		"gambar": "res://art/prolog/prolog_2.png",
