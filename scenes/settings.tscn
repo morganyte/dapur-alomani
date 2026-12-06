@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="FontFile" path="res://ui/fonts/SairaStencilOne-Regular.ttf" id="font_saira"]
 [ext_resource type="Script" path="res://scripts/settings.gd" id="e1"]
 [ext_resource type="Texture2D" path="res://art/ui/settings_piring.png" id="e2"]
 
@@ -43,9 +44,10 @@ theme_override_constants/separation = 22
 [node name="Judul" type="Label" parent="VBox"]
 layout_mode = 2
 text = "SETTINGS"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(0.478, 0.180, 0.071, 1.0)
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_saira")
 
 [node name="BarisBGM" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
