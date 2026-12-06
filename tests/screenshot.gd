@@ -43,6 +43,12 @@ func _ready() -> void:
 	GameState.uang = 430000
 	s._tampilkan_layar_akhir(s.Fase.ENDING)
 	await _shot("user://s10_ending.png", 60)
+	var bt: Node = load("res://scenes/battle.tscn").instantiate()
+	bt.jeda = 0.0
+	GameState.hari = 2
+	bt.siapkan(GameState.pembeli_hari(2)[1])  # Mas Amba (head_03) -> Ambacong
+	add_child(bt)
+	await _shot("user://s11_ambacong.png")
 	get_tree().quit()
 
 

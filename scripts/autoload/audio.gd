@@ -2,7 +2,7 @@ extends Node
 ## Audio — BGM & SFX global (autoload "Audio").
 ## Volume BGM/SFX diatur dari Settings (slider 0–100) dan disimpan di user://pengaturan.cfg.
 ## SEMUA audio di sini buatan Nael. Folder "Sample" di Drive TIDAK dipakai (cuma referensi).
-## File yang belum ada (mis. button_click) dilewati diam-diam: tinggal taruh filenya, otomatis bunyi.
+## File yang belum ada dilewati diam-diam: tinggal taruh filenya, otomatis bunyi.
 
 const FILE_PENGATURAN := "user://pengaturan.cfg"
 
@@ -10,10 +10,16 @@ const BGM := {
 	"ambien": "res://audio/bgm/ambien_jangkrik.ogg",
 }
 const SFX := {
-	"klik": ["res://audio/sfx/button_click.wav", "res://audio/sfx/button_click.ogg"],  # menunggu file dari Nael
-	"bel": ["res://audio/sfx/bell_ding.wav"],
-	"sizzle": ["res://audio/sfx/pan_sizzle.wav"],
+	"klik": ["res://audio/sfx/button_click.wav"],
+	"pelanggan": ["res://audio/sfx/bel_pelanggan.wav"],  # pembeli datang
+	"bel": ["res://audio/sfx/bell_ding.wav"],  # laporan akhir hari / contoh volume
+	"sizzle": ["res://audio/sfx/pan_sizzle.wav"],  # SAJIKAN
+	"koin": ["res://audio/sfx/coin.wav"],  # uang masuk
+	"kertas": ["res://audio/sfx/kertas.wav"],  # buka KTP / Rulebook
+	"sos": ["res://audio/sfx/sos_alarm.wav"],
+	"pukul": ["res://audio/sfx/pan_hit.wav"],
 	"heal": ["res://audio/sfx/heal_makan.wav"],
+	"mesin": ["res://audio/sfx/starter_mobil_rusak.wav"],  # prolog panel 2
 }
 
 var volume_bgm := 80.0  # 0–100

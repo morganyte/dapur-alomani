@@ -114,7 +114,7 @@ func _tampilkan_pembeli() -> void:
 	var p: Dictionary = antrean[indeks]
 	%LabelNama.text = "Pembeli %d/%d — %s" % [indeks + 1, antrean.size(), p["nama"]]
 	%LabelDialog.text = "\"%s\"" % p["dialog_pesanan"]
-	GameState.pasang_karakter(%KarBase, %KarBaju, %KarKepala, p)
+	GameState.pasang_karakter(%KarBase, %KarBaju, %KarKepala, p, %KarAksesori)
 	(%KarKepala.material as ShaderMaterial).set_shader_parameter(
 		"kekuatan", 1.0 if p["ciri_fisik_alomani"] == "mata_glitch" else 0.0)
 	_animasi_masuk()
@@ -125,7 +125,7 @@ func _tampilkan_pembeli() -> void:
 	%BarKesabaran.value = sisa_kesabaran
 	_kosongkan_piring()
 	_perbarui_hud()
-	Audio.putar_sfx("bel")
+	Audio.putar_sfx("pelanggan")
 
 
 func _animasi_masuk() -> void:
@@ -221,6 +221,7 @@ func _on_sajikan() -> void:
 		var harga := GameState.harga_menu(p["menu_dipesan"])
 		GameState.uang += harga
 		statistik["dilayani"] += 1
+		Audio.putar_sfx("koin")
 		teks = "%s disajikan dengan benar. %s puas! +%s" % [p["menu_dipesan"], p["nama"], GameState.rupiah(harga)]
 	else:
 		GameState.uang += GameState.BAYAR_SALAH_BAHAN
@@ -234,6 +235,7 @@ func _on_sos() -> void:
 	if fase != Fase.INSPEKSI:
 		return
 	var p: Dictionary = antrean[indeks]
+	Audio.putar_sfx("sos")
 	if GameState.is_alomani(p):
 		_mulai_battle(p)
 	else:
@@ -268,6 +270,7 @@ func _on_battle_selesai(menang: bool, p: Dictionary) -> void:
 	if menang:
 		GameState.uang += GameState.BONUS_KALAHKAN
 		statistik["dikalahkan"] += 1
+		Audio.putar_sfx("koin")
 		_tampilkan_papan(Fase.HASIL, "%s ternyata ALOMANI dan berhasil diusir pakai peralatan dapur!\nBonus rampasan +%s\nHP tersisa: %d / %d" % [
 			p["nama"], GameState.rupiah(GameState.BONUS_KALAHKAN), GameState.hp, GameState.HP_MAKS])
 	else:
@@ -307,6 +310,7 @@ func _on_akhir_menu() -> void:
 
 func _tampilkan_laporan() -> void:
 	_kosongkan_pembeli()
+	Audio.putar_sfx("bel")
 	_tampilkan_papan(Fase.LAPORAN, "LAPORAN AKHIR MALAM KE-%d\n\nUang malam ini: %s\nTotal vs ongkos derek: %s / %s\nPembeli dilayani: %d   •   Alomani dikalahkan: %d\nWarga melapor diusir paksa: %d\nLaporan kejadian aneh di sekitar lapak: %d" % [
 		GameState.hari, GameState.rupiah(GameState.uang - int(statistik["uang_awal"])),
 		GameState.rupiah(GameState.uang), GameState.rupiah(GameState.TARGET_DEREK),
@@ -339,9 +343,8 @@ func _isi_ktp(p: Dictionary) -> void:
 	%LabelStempel.text = "s/d %s" % GameState.format_tanggal(stempel)
 
 
-func _wajah_lain(wajah: String) -> String:
-	var n := int(wajah.right(2))
-	return "head_%02d" % ((n % 5) + 1)
+func _wajah_lain(_wajah: String) -> String:
+	return "head_06"  # wajah ke-6 tidak dipakai pembeli mana pun -> pasti beda dari wajah asli
 
 
 func _isi_poster() -> void:
@@ -358,6 +361,8 @@ func _toggle_ktp() -> void:
 		return
 	%PanelKTP.visible = not %PanelKTP.visible
 	%PanelRulebook.visible = false
+	if %PanelKTP.visible:
+		Audio.putar_sfx("kertas")
 
 
 func _toggle_rulebook() -> void:
@@ -365,6 +370,8 @@ func _toggle_rulebook() -> void:
 		return
 	%PanelRulebook.visible = not %PanelRulebook.visible
 	%PanelKTP.visible = false
+	if %PanelRulebook.visible:
+		Audio.putar_sfx("kertas")
 
 
 func _sorot_bahan(nama: String, masuk: bool) -> void:
@@ -415,7 +422,16 @@ func _perbarui_hud() -> void:
 	%LabelHari.text = "MALAM %d / %d" % [h, GameState.JUMLAH_HARI]
 	%LabelTanggal.text = "Kalender: %s" % GameState.format_tanggal(GameState.tanggal_hari(h))
 	%LabelDebug.text = "[debug] lolos %d | salah tuduh %d" % [GameState.alomani_lolos, GameState.salah_tuduh]
-	var teks_aturan := ""
-	for a in GameState.aturan_aktif(h):
-		teks_aturan += "%s. %s\n\n" % [a["aturan_no"], a["teks_aturan"]]
-	%LabelRulebook.text = teks_aturan.strip_edges()
+	# Buku rulebook: 2 aturan pertama di halaman kiri, sisanya di halaman kanan
+	var kiri := ""
+	var kanan := ""
+	var aturan := GameState.aturan_aktif(h)
+	for k in aturan.size():
+		var a: Dictionary = aturan[k]
+		var baris := "%s. %s\n\n" % [a["aturan_no"], a["teks_aturan"]]
+		if k < 2:
+			kiri += baris
+		else:
+			kanan += baris
+	%LabelRulebook.text = kiri.strip_edges()
+	%LabelRulebook2.text = kanan.strip_edges()

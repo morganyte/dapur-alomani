@@ -154,11 +154,16 @@ func tekstur_karakter(nama: String) -> Texture2D:
 	return load(path) if ResourceLoader.exists(path) else null
 
 
-func pasang_karakter(base: TextureRect, baju: TextureRect, kepala: TextureRect, p: Dictionary) -> void:
+func pasang_karakter(base: TextureRect, baju: TextureRect, kepala: TextureRect, p: Dictionary,
+		aksesori: TextureRect = null) -> void:
 	var no: String = str(p["wajah_id"]).right(2)  # head_03 -> "03"
 	base.texture = tekstur_karakter("base_" + no)
 	baju.texture = tekstur_karakter(p["baju_id"])
 	kepala.texture = tekstur_karakter(p["wajah_id"])
+	if aksesori:
+		# acc_01 topi, acc_02 kacamata hitam, acc_03 kalung (sudah dipaskan per kepala). acc_04 belum ada aset.
+		var acc: String = p.get("aksesori_id", "none")
+		aksesori.texture = null if acc == "none" else tekstur_karakter("%s_h%s" % [acc, no])
 
 
 # ---------------------------------------------------------------- Format teks

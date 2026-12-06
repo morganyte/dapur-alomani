@@ -33,7 +33,14 @@ func _ready() -> void:
 	%TombolSembuh.pressed.connect(_aksi.bind("sembuh"))
 	%LabelNamaAlomani.text = nama_alomani.to_upper()
 	if not _pembeli.is_empty():
-		GameState.pasang_karakter(%AloBase, %AloBaju, %AloKepala, _pembeli)
+		GameState.pasang_karakter(%AloBase, %AloBaju, %AloKepala, _pembeli, %AloAksesori)
+		# Alomani berwajah head_03 berubah ke wujud asli: Ambacong (aset Rakan)
+		var ambacong: bool = _pembeli["wajah_id"] == "head_03"
+		%AloAmbacong.visible = ambacong
+		if ambacong:
+			%Alomani.modulate = Color.WHITE
+		for n in [%AloBase, %AloBaju, %AloKepala, %AloAksesori]:
+			n.visible = not ambacong
 	%LabelLog.text = "%s menunjukkan wujud aslinya! Lawan pakai peralatan dapur!" % _pembeli.get("nama", "Pembeli")
 	_perbarui_hud()
 
@@ -54,6 +61,7 @@ func _aksi(jenis: String) -> void:
 		"pukul":
 			hp_alomani -= GameState.DMG_PUKUL
 			%LabelLog.text = "Bang Jaka memukul pakai wajan! -%d HP" % GameState.DMG_PUKUL
+			Audio.putar_sfx("pukul")
 			_kena(%Alomani)
 		"lempar":
 			hp_alomani -= GameState.DMG_LEMPAR

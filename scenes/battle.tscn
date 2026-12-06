@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/battle.gd" id="e1"]
 [ext_resource type="Texture2D" path="res://art/bg/bg_menu.png" id="e2"]
-[ext_resource type="Shader" path="res://shaders/glitch.gdshader" id="e3"]
+[ext_resource type="Texture2D" path="res://art/battle/food_truck.png" id="e3"]
+[ext_resource type="Texture2D" path="res://art/battle/bang_jaka.png" id="e4"]
+[ext_resource type="Shader" path="res://shaders/glitch.gdshader" id="e5"]
+[ext_resource type="Texture2D" path="res://art/battle/ambacong.png" id="e6"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
-shader = ExtResource("e3")
+shader = ExtResource("e5")
 shader_parameter/kekuatan = 2.0
 
 [sub_resource type="StyleBoxFlat" id="s2"]
@@ -59,58 +62,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.08, 0, 0.02, 0.4)
+color = Color(0.08, 0, 0.02, 0.35)
 
-[node name="FoodTruck" type="ColorRect" parent="."]
+[node name="FoodTruck" type="TextureRect" parent="."]
 layout_mode = 1
-offset_left = 40.0
-offset_top = 330.0
-offset_right = 370.0
-offset_bottom = 560.0
+offset_left = 10.0
+offset_top = 300.0
+offset_right = 470.0
+offset_bottom = 568.0
 mouse_filter = 2
-color = Color(0.357, 0.275, 0.212, 0.9)
+texture = ExtResource("e3")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="LabelFT" type="Label" parent="FoodTruck"]
-layout_mode = 1
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 330.0
-offset_bottom = 230.0
-text = "FOOD TRUCK\n(sprite menyusul)"
-theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.957, 0.945, 0.910, 1.0)
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Player" type="ColorRect" parent="."]
+[node name="Player" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 450.0
-offset_top = 300.0
-offset_right = 600.0
-offset_bottom = 580.0
+offset_left = 500.0
+offset_top = 196.0
+offset_right = 610.0
+offset_bottom = 582.0
 mouse_filter = 2
-color = Color(0.184, 0.365, 0.541, 0.95)
-
-[node name="LabelPlayer" type="Label" parent="Player"]
-layout_mode = 1
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 150.0
-offset_bottom = 280.0
-text = "BANG JAKA\n(sprite menyusul)"
-theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(0.957, 0.945, 0.910, 1.0)
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("e4")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Alomani" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 830.0
+offset_left = 800.0
 offset_top = 150.0
 offset_right = 1220.0
-offset_bottom = 670.0
+offset_bottom = 580.0
 mouse_filter = 2
 modulate = Color(0.85, 0.75, 1, 1)
 
@@ -124,6 +107,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
+stretch_mode = 5
 
 [node name="AloBaju" type="TextureRect" parent="Alomani"]
 unique_name_in_owner = true
@@ -135,6 +119,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
+stretch_mode = 5
 
 [node name="AloKepala" type="TextureRect" parent="Alomani"]
 unique_name_in_owner = true
@@ -146,14 +131,42 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
+stretch_mode = 5
+material = SubResource("s1")
+
+[node name="AloAksesori" type="TextureRect" parent="Alomani"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AloAmbacong" type="TextureRect" parent="Alomani"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("e6")
+expand_mode = 1
+stretch_mode = 5
+visible = false
 material = SubResource("s1")
 
 [node name="HUDPlayer" type="PanelContainer" parent="."]
 layout_mode = 1
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 396.0
-offset_bottom = 108.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 412.0
+offset_bottom = 124.0
 
 [node name="VBox" type="VBoxContainer" parent="HUDPlayer"]
 layout_mode = 2
@@ -162,7 +175,7 @@ layout_mode = 2
 layout_mode = 2
 text = "BANG JAKA"
 theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+theme_override_colors/font_color = Color(0.478, 0.180, 0.071, 1.0)
 
 [node name="BarHPPlayer" type="ProgressBar" parent="HUDPlayer/VBox"]
 unique_name_in_owner = true
@@ -191,10 +204,10 @@ horizontal_alignment = 1
 
 [node name="HUDAlomani" type="PanelContainer" parent="."]
 layout_mode = 1
-offset_left = 884.0
-offset_top = 12.0
-offset_right = 1264.0
-offset_bottom = 132.0
+offset_left = 868.0
+offset_top = 8.0
+offset_right = 1268.0
+offset_bottom = 148.0
 
 [node name="VBox" type="VBoxContainer" parent="HUDAlomani"]
 layout_mode = 2
@@ -204,7 +217,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "ALOMANI"
 theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(1.000, 0.541, 0.478, 1.0)
+theme_override_colors/font_color = Color(0.639, 0.141, 0.102, 1.0)
 
 [node name="BarHPAlomani" type="ProgressBar" parent="HUDAlomani/VBox"]
 unique_name_in_owner = true
@@ -224,51 +237,51 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "[KEPEDESAN: Serangan -50%]"
 theme_override_font_sizes/font_size = 15
-theme_override_colors/font_color = Color(1.000, 0.627, 0.251, 1.0)
+theme_override_colors/font_color = Color(0.769, 0.353, 0.000, 1.0)
 visible = false
 
 [node name="PanelLog" type="PanelContainer" parent="."]
 layout_mode = 1
 offset_left = 330.0
-offset_top = 128.0
-offset_right = 850.0
-offset_bottom = 208.0
+offset_top = 76.0
+offset_right = 830.0
+offset_bottom = 186.0
 
 [node name="LabelLog" type="Label" parent="PanelLog"]
 unique_name_in_owner = true
 layout_mode = 2
 text = ""
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="PanelBawah" type="PanelContainer" parent="."]
 layout_mode = 1
-offset_left = 20.0
-offset_top = 600.0
-offset_right = 1260.0
-offset_bottom = 708.0
+offset_left = 14.0
+offset_top = 574.0
+offset_right = 1266.0
+offset_bottom = 714.0
 
 [node name="HBox" type="HBoxContainer" parent="PanelBawah"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="LabelGiliran" type="Label" parent="PanelBawah/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "GILIRAN: Bang Jaka!"
 theme_override_font_sizes/font_size = 19
-theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+theme_override_colors/font_color = Color(0.639, 0.141, 0.102, 1.0)
 vertical_alignment = 1
 autowrap_mode = 3
-custom_minimum_size = Vector2(230, 0)
+custom_minimum_size = Vector2(200, 0)
 
 [node name="TombolPukul" type="Button" parent="PanelBawah/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "TombolPukul"
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3
 
@@ -276,7 +289,7 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "TombolLempar"
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3
 
@@ -284,6 +297,6 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "TombolSembuh"
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3

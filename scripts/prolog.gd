@@ -5,11 +5,11 @@ extends Control
 const PANEL := [
 	{
 		"gambar": "res://art/prolog/prolog_1.png",
-		"teks": "Malam makin larut saat Bang Jaka tancap gas bawa food truck-nya nyari lapak baru. Saking ngantuknya, dia nggak sadar baru aja ngelewatin plang besar: 'AWAS ZONA KARANTINA WABAH ALOMANI'.",
+		"teks": "Malam makin larut saat Bang Jaka tancap gas bawa food truck-nya nyari lapak baru—saking ngantuknya, dia nggak sadar baru aja ngelewatin plang besar: 'AWAS ZONA KARANTINA WABAH ALOMANI'.",
 	},
 	{
 		"gambar": "res://art/prolog/prolog_2.png",
-		"teks": "BREBET... DUAR! Mesin tiba-tiba mati total dan ngebul di tengah jalan sepi, bengkel pada tutup dan tarif derek darurat masuk zona merah dipatok Rp400.000, bikin Bang Jaka terpaksa buka lapak di tempat selama 3 malam demi cari ongkos pulang.",
+		"teks": "BREBET... DUAR! Mesin tiba-tiba mati total dan ngebul di tengah jalan sepi; bengkel pada tutup dan tarif derek darurat masuk zona merah dipatok Rp400.000, bikin Bang Jaka terpaksa buka lapak di tempat selama 3 malam demi cari ongkos pulang.",
 	},
 ]
 const TEKS_FALLBACK := "Malam ini Bang Jaka nggak sadar nyetir ngelewatin plang peringatan Zona Karantina Wabah Alomani, sampai tiba-tiba mesin food truck-nya brebet dan mogok mengebul di tengah jalan. Karena bengkel tutup dan tarif derek darurat masuk zona merah dipatok Rp400.000, dia terpaksa buka lapak di tempat selama 3 malam demi ngumpulin ongkos derek—sambil waspada sama 'pembeli' yang gelagatnya nggak wajar."
@@ -40,6 +40,8 @@ func _tampilkan() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(%Gambar, "modulate:a", 1.0, 0.8)
 	tw.tween_property(%LabelNarasi, "visible_ratio", 1.0, 2.5)
+	if indeks == slide.size() - 1:
+		Audio.putar_sfx("mesin")  # mesin brebet & mogok
 	if indeks == slide.size() - 1 and slide.size() > 1:
 		# Panel 2: mesin meledak -> sedikit getar layar
 		var asal: Vector2 = %Gambar.position

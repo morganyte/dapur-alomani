@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://art/ui/bubble.png" id="e13"]
 [ext_resource type="Texture2D" path="res://art/ui/ktp_frame.png" id="e14"]
 [ext_resource type="Texture2D" path="res://art/ui/stempel.png" id="e15"]
+[ext_resource type="Texture2D" path="res://art/ui/rulebook_buka.png" id="e16"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 shader = ExtResource("e3")
@@ -58,6 +59,38 @@ border_width_bottom = 3
 border_color = Color(1.000, 1.000, 1.000, 1.0)
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="s5"]
+bg_color = Color(0.953, 0.902, 0.800, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.690, 0.478, 0.227, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="s6"]
+bg_color = Color(1.000, 0.953, 0.863, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.878, 0.643, 0.227, 1.0)
 
 [node name="Inspeksi" type="Control"]
 layout_mode = 3
@@ -130,6 +163,17 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 material = SubResource("s1")
+
+[node name="KarAksesori" type="TextureRect" parent="Jendela/Karakter"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
 
 [node name="Lampu" type="TextureRect" parent="."]
 layout_mode = 1
@@ -412,20 +456,20 @@ theme_override_colors/font_color = Color(1.000, 0.957, 0.878, 1.0)
 
 [node name="Wajan" type="PanelContainer" parent="."]
 layout_mode = 1
-offset_left = 928.0
-offset_top = 482.0
-offset_right = 1270.0
-offset_bottom = 712.0
+offset_left = 914.0
+offset_top = 448.0
+offset_right = 1274.0
+offset_bottom = 714.0
 
 [node name="VBox" type="VBoxContainer" parent="Wajan"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="LabelWajan" type="Label" parent="Wajan/VBox"]
 layout_mode = 2
 text = "WAJAN  (klik bahan di wajan untuk batal)"
 theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+theme_override_colors/font_color = Color(0.227, 0.141, 0.078, 1.0)
 
 [node name="Slot" type="HBoxContainer" parent="Wajan/VBox"]
 unique_name_in_owner = true
@@ -439,10 +483,15 @@ layout_mode = 2
 text = "-"
 theme_override_font_sizes/font_size = 13
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(92, 92)
 expand_icon = true
 vertical_icon_alignment = 0
 icon_alignment = 1
+theme_override_styles/normal = SubResource("s5")
+theme_override_styles/hover = SubResource("s6")
+theme_override_styles/pressed = SubResource("s6")
+theme_override_colors/font_color = Color(0.227, 0.141, 0.078, 1.0)
+theme_override_colors/font_hover_color = Color(0.227, 0.141, 0.078, 1.0)
 
 [node name="Slot2" type="Button" parent="Wajan/VBox/Slot"]
 unique_name_in_owner = true
@@ -450,10 +499,15 @@ layout_mode = 2
 text = "-"
 theme_override_font_sizes/font_size = 13
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(92, 92)
 expand_icon = true
 vertical_icon_alignment = 0
 icon_alignment = 1
+theme_override_styles/normal = SubResource("s5")
+theme_override_styles/hover = SubResource("s6")
+theme_override_styles/pressed = SubResource("s6")
+theme_override_colors/font_color = Color(0.227, 0.141, 0.078, 1.0)
+theme_override_colors/font_hover_color = Color(0.227, 0.141, 0.078, 1.0)
 
 [node name="Slot3" type="Button" parent="Wajan/VBox/Slot"]
 unique_name_in_owner = true
@@ -461,17 +515,22 @@ layout_mode = 2
 text = "-"
 theme_override_font_sizes/font_size = 13
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(92, 92)
 expand_icon = true
 vertical_icon_alignment = 0
 icon_alignment = 1
+theme_override_styles/normal = SubResource("s5")
+theme_override_styles/hover = SubResource("s6")
+theme_override_styles/pressed = SubResource("s6")
+theme_override_colors/font_color = Color(0.227, 0.141, 0.078, 1.0)
+theme_override_colors/font_hover_color = Color(0.227, 0.141, 0.078, 1.0)
 
 [node name="LabelPiringInfo" type="Label" parent="Wajan/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = ""
 theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(1.000, 0.702, 0.659, 1.0)
+theme_override_colors/font_color = Color(0.639, 0.141, 0.102, 1.0)
 horizontal_alignment = 1
 
 [node name="TombolSajikan" type="Button" parent="Wajan/VBox"]
@@ -480,7 +539,7 @@ layout_mode = 2
 text = "SAJIKAN"
 theme_override_font_sizes/font_size = 20
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 60)
 
 [node name="PanelKTP" type="Control" parent="."]
 unique_name_in_owner = true
@@ -586,49 +645,78 @@ autowrap_mode = 3
 [node name="TombolTutupKTP" type="Button" parent="PanelKTP"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 580.0
-offset_top = 420.0
+offset_left = 566.0
+offset_top = 414.0
 offset_right = 720.0
-offset_bottom = 466.0
+offset_bottom = 476.0
 text = "Tutup"
 theme_override_font_sizes/font_size = 18
 mouse_default_cursor_shape = 2
 
-[node name="PanelRulebook" type="PanelContainer" parent="."]
+[node name="PanelRulebook" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 240.0
-offset_top = 110.0
-offset_right = 1040.0
-offset_bottom = 580.0
+offset_left = 190.0
+offset_top = 70.0
+offset_right = 1090.0
+offset_bottom = 682.0
 visible = false
 
-[node name="VBox" type="VBoxContainer" parent="PanelRulebook"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="Buku" type="TextureRect" parent="PanelRulebook"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("e16")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="JudulRulebook" type="Label" parent="PanelRulebook/VBox"]
-layout_mode = 2
-text = "RULEBOOK — Aturan Lapak (kumulatif)"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
+[node name="JudulRulebook" type="Label" parent="PanelRulebook"]
+layout_mode = 1
+offset_left = 60.0
+offset_top = 44.0
+offset_right = 410.0
+offset_bottom = 104.0
+text = "RULEBOOK\nAturan Lapak (berlaku kumulatif)"
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.478, 0.180, 0.071, 1.0)
+horizontal_alignment = 1
 
-[node name="LabelRulebook" type="Label" parent="PanelRulebook/VBox"]
+[node name="LabelRulebook" type="Label" parent="PanelRulebook"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+offset_left = 60.0
+offset_top = 116.0
+offset_right = 410.0
+offset_bottom = 556.0
 text = ""
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
-size_flags_vertical = 3
 
-[node name="TombolTutupRulebook" type="Button" parent="PanelRulebook/VBox"]
+[node name="LabelRulebook2" type="Label" parent="PanelRulebook"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+offset_left = 488.0
+offset_top = 50.0
+offset_right = 838.0
+offset_bottom = 470.0
+text = ""
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="TombolTutupRulebook" type="Button" parent="PanelRulebook"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 676.0
+offset_top = 486.0
+offset_right = 836.0
+offset_bottom = 548.0
 text = "Tutup"
 theme_override_font_sizes/font_size = 18
 mouse_default_cursor_shape = 2
-size_flags_horizontal = 8
-custom_minimum_size = Vector2(140, 44)
 
 [node name="Overlay" type="Control" parent="."]
 unique_name_in_owner = true
@@ -651,10 +739,10 @@ color = Color(0, 0, 0, 0.55)
 
 [node name="Papan" type="PanelContainer" parent="Overlay"]
 layout_mode = 1
-offset_left = 270.0
-offset_top = 140.0
-offset_right = 1010.0
-offset_bottom = 580.0
+offset_left = 250.0
+offset_top = 120.0
+offset_right = 1030.0
+offset_bottom = 600.0
 
 [node name="VBox" type="VBoxContainer" parent="Overlay/Papan"]
 layout_mode = 2
@@ -672,10 +760,10 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "Lanjut >"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 8
-custom_minimum_size = Vector2(180, 48)
+custom_minimum_size = Vector2(230, 64)
 
 [node name="LayarAkhir" type="Control" parent="."]
 unique_name_in_owner = true
@@ -721,10 +809,10 @@ color = Color(0, 0, 0, 0.35)
 
 [node name="KotakAkhir" type="PanelContainer" parent="LayarAkhir"]
 layout_mode = 1
-offset_left = 200.0
-offset_top = 150.0
-offset_right = 1080.0
-offset_bottom = 550.0
+offset_left = 180.0
+offset_top = 120.0
+offset_right = 1100.0
+offset_bottom = 580.0
 
 [node name="VBox" type="VBoxContainer" parent="LayarAkhir/KotakAkhir"]
 layout_mode = 2
@@ -736,8 +824,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "JUDUL"
 theme_override_font_sizes/font_size = 36
-theme_override_colors/font_color = Color(0.910, 0.663, 0.227, 1.0)
-theme_override_constants/outline_size = 6
+theme_override_colors/font_color = Color(0.639, 0.141, 0.102, 1.0)
 horizontal_alignment = 1
 
 [node name="LabelTeksAkhir" type="Label" parent="LayarAkhir/KotakAkhir/VBox"]
@@ -753,7 +840,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = ""
 theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(1.000, 0.851, 0.627, 1.0)
+theme_override_colors/font_color = Color(0.478, 0.180, 0.071, 1.0)
 horizontal_alignment = 1
 
 [node name="Tombol" type="HBoxContainer" parent="LayarAkhir/KotakAkhir/VBox"]
@@ -765,14 +852,14 @@ theme_override_constants/separation = 20
 unique_name_in_owner = true
 layout_mode = 2
 text = "MAIN LAGI"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(240, 50)
+custom_minimum_size = Vector2(260, 66)
 
 [node name="TombolAkhirMenu" type="Button" parent="LayarAkhir/KotakAkhir/VBox/Tombol"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "MAIN MENU"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(240, 50)
+custom_minimum_size = Vector2(260, 66)

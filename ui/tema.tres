@@ -1,88 +1,67 @@
 [gd_resource type="Theme" format=3]
 
-[sub_resource type="StyleBoxFlat" id="btn_normal"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2, 0.137, 0.106, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.71, 0.49, 0.2, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[ext_resource type="Texture2D" path="res://art/ui/tombol.png" id="t_n"]
+[ext_resource type="Texture2D" path="res://art/ui/tombol_hover.png" id="t_h"]
+[ext_resource type="Texture2D" path="res://art/ui/tombol_tekan.png" id="t_p"]
+[ext_resource type="Texture2D" path="res://art/ui/tombol_mati.png" id="t_d"]
+[ext_resource type="Texture2D" path="res://art/ui/bubble_panel.png" id="bub"]
 
-[sub_resource type="StyleBoxFlat" id="btn_hover"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.33, 0.22, 0.14, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.94, 0.68, 0.27, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="btn_normal"]
+content_margin_left = 30.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_n")
+texture_margin_left = 26.0
+texture_margin_top = 27.0
+texture_margin_right = 23.0
+texture_margin_bottom = 22.0
 
-[sub_resource type="StyleBoxFlat" id="btn_pressed"]
-content_margin_left = 14.0
-content_margin_top = 9.0
-content_margin_right = 14.0
-content_margin_bottom = 7.0
-bg_color = Color(0.45, 0.3, 0.13, 1)
-border_width_left = 2
-border_width_top = 3
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.94, 0.68, 0.27, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="btn_hover"]
+content_margin_left = 30.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_h")
+texture_margin_left = 26.0
+texture_margin_top = 27.0
+texture_margin_right = 23.0
+texture_margin_bottom = 22.0
 
-[sub_resource type="StyleBoxFlat" id="btn_disabled"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.16, 0.14, 0.13, 0.85)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.35, 0.32, 0.3, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="btn_pressed"]
+content_margin_left = 30.0
+content_margin_top = 29.0
+content_margin_right = 28.0
+content_margin_bottom = 21.0
+texture = ExtResource("t_p")
+texture_margin_left = 26.0
+texture_margin_top = 27.0
+texture_margin_right = 23.0
+texture_margin_bottom = 22.0
+
+[sub_resource type="StyleBoxTexture" id="btn_disabled"]
+content_margin_left = 30.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_d")
+texture_margin_left = 26.0
+texture_margin_top = 27.0
+texture_margin_right = 23.0
+texture_margin_bottom = 22.0
 
 [sub_resource type="StyleBoxEmpty" id="kosong"]
 
-[sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
-bg_color = Color(0.13, 0.09, 0.07, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.71, 0.49, 0.2, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.5)
-shadow_size = 12
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 24.0
+texture = ExtResource("bub")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 42.0
 
 [sub_resource type="StyleBoxFlat" id="bar_bg"]
 bg_color = Color(0.1, 0.08, 0.07, 0.8)
@@ -121,7 +100,7 @@ default_font_size = 18
 Button/colors/font_color = Color(0.953, 0.914, 0.824, 1)
 Button/colors/font_hover_color = Color(1, 0.95, 0.85, 1)
 Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_disabled_color = Color(0.5, 0.47, 0.44, 1)
+Button/colors/font_disabled_color = Color(0.6, 0.58, 0.55, 1)
 Button/colors/font_focus_color = Color(1, 0.95, 0.85, 1)
 Button/styles/normal = SubResource("btn_normal")
 Button/styles/hover = SubResource("btn_hover")
@@ -129,7 +108,7 @@ Button/styles/pressed = SubResource("btn_pressed")
 Button/styles/hover_pressed = SubResource("btn_pressed")
 Button/styles/disabled = SubResource("btn_disabled")
 Button/styles/focus = SubResource("kosong")
-Label/colors/font_color = Color(0.953, 0.914, 0.824, 1)
+Label/colors/font_color = Color(0.23, 0.14, 0.08, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 PanelContainer/styles/panel = SubResource("panel")
 Panel/styles/panel = SubResource("panel")
