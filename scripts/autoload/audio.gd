@@ -7,7 +7,9 @@ extends Node
 const FILE_PENGATURAN := "user://pengaturan.cfg"
 
 const BGM := {
-	"ambien": "res://audio/bgm/ambien_jangkrik.ogg",
+	"ambien": "res://audio/bgm/ambien_jangkrik.ogg",  # main menu, prolog, ending
+	"inspeksi": "res://audio/bgm/bgm_inspeksi.ogg",  # jualan di food truck
+	"battle": "res://audio/bgm/bgm_battle.ogg",  # mode battle
 }
 const SFX := {
 	"klik": ["res://audio/sfx/button_click.wav"],
