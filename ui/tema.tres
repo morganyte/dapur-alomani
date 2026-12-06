@@ -1,21 +1,23 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bxcr6qwdkun14"]
 
-[ext_resource type="Texture2D" path="res://art/ui/tombol.png" id="t_n"]
-[ext_resource type="Texture2D" path="res://art/ui/tombol_hover.png" id="t_h"]
-[ext_resource type="Texture2D" path="res://art/ui/tombol_tekan.png" id="t_p"]
-[ext_resource type="Texture2D" path="res://art/ui/tombol_mati.png" id="t_d"]
-[ext_resource type="Texture2D" path="res://art/ui/bubble_panel.png" id="bub"]
+[ext_resource type="Texture2D" uid="uid://gqijru1erho4" path="res://art/ui/bubble_panel.png" id="bub"]
+[ext_resource type="Texture2D" uid="uid://d3phwpt0uvsfc" path="res://art/ui/tombol_mati.png" id="t_d"]
+[ext_resource type="Texture2D" uid="uid://bcoo7fwf6rfdk" path="res://art/ui/tombol_hover.png" id="t_h"]
+[ext_resource type="Texture2D" uid="uid://by4fwwd5enauo" path="res://art/ui/tombol.png" id="t_n"]
+[ext_resource type="Texture2D" uid="uid://cx8c6hv5lkdfl" path="res://art/ui/tombol_tekan.png" id="t_p"]
 
-[sub_resource type="StyleBoxTexture" id="btn_normal"]
+[sub_resource type="StyleBoxTexture" id="btn_disabled"]
 content_margin_left = 30.0
 content_margin_top = 28.0
 content_margin_right = 28.0
 content_margin_bottom = 22.0
-texture = ExtResource("t_n")
+texture = ExtResource("t_d")
 texture_margin_left = 26.0
 texture_margin_top = 27.0
 texture_margin_right = 23.0
 texture_margin_bottom = 22.0
+
+[sub_resource type="StyleBoxEmpty" id="kosong"]
 
 [sub_resource type="StyleBoxTexture" id="btn_hover"]
 content_margin_left = 30.0
@@ -39,18 +41,34 @@ texture_margin_top = 27.0
 texture_margin_right = 23.0
 texture_margin_bottom = 22.0
 
-[sub_resource type="StyleBoxTexture" id="btn_disabled"]
+[sub_resource type="StyleBoxTexture" id="btn_normal"]
 content_margin_left = 30.0
 content_margin_top = 28.0
 content_margin_right = 28.0
 content_margin_bottom = 22.0
-texture = ExtResource("t_d")
+texture = ExtResource("t_n")
 texture_margin_left = 26.0
 texture_margin_top = 27.0
 texture_margin_right = 23.0
 texture_margin_bottom = 22.0
 
-[sub_resource type="StyleBoxEmpty" id="kosong"]
+[sub_resource type="StyleBoxFlat" id="slider_isi"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.88, 0.64, 0.23, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="slider"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.08, 0.07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxTexture" id="panel"]
 content_margin_left = 30.0
@@ -77,43 +95,25 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="slider"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.08, 0.07, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="slider_isi"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.88, 0.64, 0.23, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [resource]
 default_font_size = 18
 Button/colors/font_color = Color(0.953, 0.914, 0.824, 1)
-Button/colors/font_hover_color = Color(1, 0.95, 0.85, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.58, 0.55, 1)
 Button/colors/font_focus_color = Color(1, 0.95, 0.85, 1)
-Button/styles/normal = SubResource("btn_normal")
-Button/styles/hover = SubResource("btn_hover")
-Button/styles/pressed = SubResource("btn_pressed")
-Button/styles/hover_pressed = SubResource("btn_pressed")
+Button/colors/font_hover_color = Color(1, 0.95, 0.85, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
 Button/styles/disabled = SubResource("btn_disabled")
 Button/styles/focus = SubResource("kosong")
-Label/colors/font_color = Color(0.23, 0.14, 0.08, 1)
-Label/colors/font_outline_color = Color(0, 0, 0, 1)
-PanelContainer/styles/panel = SubResource("panel")
-Panel/styles/panel = SubResource("panel")
-ProgressBar/styles/background = SubResource("bar_bg")
-ProgressBar/styles/fill = SubResource("bar_fill")
-HSlider/styles/slider = SubResource("slider")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/hover_pressed = SubResource("btn_pressed")
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/pressed = SubResource("btn_pressed")
 HSlider/styles/grabber_area = SubResource("slider_isi")
 HSlider/styles/grabber_area_highlight = SubResource("slider_isi")
+HSlider/styles/slider = SubResource("slider")
+Label/colors/font_color = Color(0.23, 0.14, 0.08, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+ProgressBar/styles/background = SubResource("bar_bg")
+ProgressBar/styles/fill = SubResource("bar_fill")
