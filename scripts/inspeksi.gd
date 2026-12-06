@@ -201,7 +201,7 @@ func _on_bahan(nama: String) -> void:
 	elif piring.size() < 3:
 		piring.append(nama)
 	else:
-		%LabelPiringInfo.text = "Wajan penuh (3 bahan). Klik bahan di wajan untuk batal."
+		%LabelPiringInfo.text = "Wajan penuh (maks 3 bahan)"
 		return
 	_perbarui_piring()
 
