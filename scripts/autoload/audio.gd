@@ -36,6 +36,8 @@ var _bgm_aktif := ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Bus BGM & SFX sudah didefinisikan di res://default_bus_layout.tres (wajib untuk Web).
+	# _siapkan_bus() hanya cadangan kalau file layout itu hilang.
 	_siapkan_bus("BGM")
 	_siapkan_bus("SFX")
 	_pemutar_bgm = AudioStreamPlayer.new()
