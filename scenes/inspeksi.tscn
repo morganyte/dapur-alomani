@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c3qsdfhi02lra"]
 
+[ext_resource type="FontFile" path="res://ui/fonts/PatrickHand-Regular.ttf" id="font_kapur"]
+[ext_resource type="FontFile" path="res://ui/fonts/SairaStencilOne-Regular.ttf" id="font_saira"]
+[ext_resource type="FontFile" path="res://ui/fonts/Nunito-Bold.ttf" id="font_nunito_bold"]
 [ext_resource type="Script" uid="uid://bm05dla16r81l" path="res://scripts/inspeksi.gd" id="e1"]
 [ext_resource type="Texture2D" uid="uid://b8na4afw0tlcm" path="res://art/bg/bg_foodtruck.png" id="e2"]
 [ext_resource type="Shader" uid="uid://bhj32pngeoogh" path="res://shaders/glitch.gdshader" id="e3"]
@@ -199,9 +202,10 @@ offset_right = 728.0
 offset_bottom = 70.0
 theme_override_colors/font_color = Color(0.957, 0.945, 0.91, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 30
 text = "HARI 1 / 3"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="LabelTanggal" type="Label" parent="." unique_id=1810275070]
 unique_name_in_owner = true
@@ -212,9 +216,10 @@ offset_right = 728.0
 offset_bottom = 102.0
 theme_override_colors/font_color = Color(1, 0.702, 0.659, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 20
 text = "Kalender: 01-12-2026"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="LabelUang" type="Label" parent="." unique_id=1475916597]
 unique_name_in_owner = true
@@ -225,10 +230,11 @@ offset_right = 198.0
 offset_bottom = 152.0
 theme_override_colors/font_color = Color(0.957, 0.945, 0.91, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 text = "Rp0
 / Rp400.000"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="LabelHP" type="Label" parent="." unique_id=1245591350]
 unique_name_in_owner = true
@@ -239,9 +245,10 @@ offset_right = 198.0
 offset_bottom = 192.0
 theme_override_colors/font_color = Color(1, 0.702, 0.659, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 20
 text = "HP 40 / 40"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="LabelDebug" type="Label" parent="." unique_id=1887589282]
 unique_name_in_owner = true
@@ -262,9 +269,10 @@ offset_top = 114.0
 offset_right = 1234.0
 offset_bottom = 466.0
 theme_override_colors/font_color = Color(0.227, 0.141, 0.078, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "MENU"
 autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="TombolRulebook" type="TextureButton" parent="." unique_id=1310616410]
 unique_name_in_owner = true
@@ -300,9 +308,10 @@ offset_right = 176.0
 offset_bottom = 312.0
 theme_override_colors/font_color = Color(0.957, 0.945, 0.91, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "KTP ▸ klik"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="CapRulebook" type="Label" parent="." unique_id=2131810879]
 layout_mode = 1
@@ -312,9 +321,10 @@ offset_right = 204.0
 offset_bottom = 376.0
 theme_override_colors/font_color = Color(0.957, 0.945, 0.91, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "RULEBOOK ▸ klik"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_kapur")
 
 [node name="BahanNasi" type="TextureButton" parent="." unique_id=1410667971]
 unique_name_in_owner = true
@@ -414,6 +424,7 @@ offset_right = 320.0
 offset_bottom = 44.0
 theme_override_colors/font_color = Color(0.478, 0.18, 0.071, 1)
 theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="LabelDialog" type="Label" parent="Bubble" unique_id=1227249598]
 unique_name_in_owner = true
@@ -491,6 +502,7 @@ text = "-"
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="Slot2" type="Button" parent="Wajan/VBox/Slot" unique_id=1112571228]
 unique_name_in_owner = true
@@ -507,6 +519,7 @@ text = "-"
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="Slot3" type="Button" parent="Wajan/VBox/Slot" unique_id=1563559402]
 unique_name_in_owner = true
@@ -523,6 +536,7 @@ text = "-"
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="LabelPiringInfo" type="Label" parent="Wajan/VBox" unique_id=127030636]
 unique_name_in_owner = true
@@ -587,6 +601,7 @@ offset_bottom = 126.0
 theme_override_colors/font_color = Color(0.067, 0.067, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "NAMA"
+theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="LabelKTPData" type="Label" parent="PanelKTP/KartuKTP" unique_id=1078333299]
 unique_name_in_owner = true
@@ -676,10 +691,11 @@ offset_top = 44.0
 offset_right = 410.0
 offset_bottom = 104.0
 theme_override_colors/font_color = Color(0.478, 0.18, 0.071, 1)
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 22
 text = "RULEBOOK
 Aturan Lapak (berlaku kumulatif)"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_saira")
 
 [node name="LabelRulebook" type="Label" parent="PanelRulebook" unique_id=525647490]
 unique_name_in_owner = true
@@ -816,9 +832,10 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.639, 0.141, 0.102, 1)
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 40
 text = "JUDUL"
 horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_saira")
 
 [node name="LabelTeksAkhir" type="Label" parent="LayarAkhir/KotakAkhir/VBox" unique_id=1223933478]
 unique_name_in_owner = true

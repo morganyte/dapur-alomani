@@ -1,0 +1,5 @@
+Font yang dipakai Dapur Alomani (semua SIL Open Font License 1.1 — gratis, boleh dipakai & dibundel di game):
+- Nunito (SemiBold, Bold) — The Nunito Project Authors. Lisensi: OFL_Nunito.txt
+- Saira Stencil One — The Saira Project Authors (Omnibus-Type). Lisensi: SIL OFL 1.1 (teks lisensi sama dengan OFL_Nunito.txt)
+- Patrick Hand — Patrick Wagesreiter. Lisensi: OFL_PatrickHand.txt
+Cantumkan di credit itch.io: "Fonts: Nunito, Saira Stencil One, Patrick Hand (SIL Open Font License)".
