@@ -1,8 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://bxcr6qwdkun14"]
 
-[ext_resource type="FontFile" path="res://ui/fonts/Nunito-SemiBold.ttf" id="f_body"]
-[ext_resource type="FontFile" path="res://ui/fonts/SairaStencilOne-Regular.ttf" id="f_judul"]
 [ext_resource type="Texture2D" uid="uid://gqijru1erho4" path="res://art/ui/bubble_panel.png" id="bub"]
+[ext_resource type="FontFile" uid="uid://hx651tmmbqn" path="res://ui/fonts/Nunito-SemiBold.ttf" id="f_body"]
+[ext_resource type="FontFile" uid="uid://braecouri63vk" path="res://ui/fonts/SairaStencilOne-Regular.ttf" id="f_judul"]
 [ext_resource type="Texture2D" uid="uid://d3phwpt0uvsfc" path="res://art/ui/tombol_mati.png" id="t_d"]
 [ext_resource type="Texture2D" uid="uid://bcoo7fwf6rfdk" path="res://art/ui/tombol_hover.png" id="t_h"]
 [ext_resource type="Texture2D" uid="uid://by4fwwd5enauo" path="res://art/ui/tombol.png" id="t_n"]
@@ -99,13 +99,13 @@ corner_radius_bottom_left = 4
 
 [resource]
 default_font = ExtResource("f_body")
-Button/fonts/font = ExtResource("f_judul")
 default_font_size = 18
 Button/colors/font_color = Color(0.953, 0.914, 0.824, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.58, 0.55, 1)
 Button/colors/font_focus_color = Color(1, 0.95, 0.85, 1)
 Button/colors/font_hover_color = Color(1, 0.95, 0.85, 1)
 Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("f_judul")
 Button/styles/disabled = SubResource("btn_disabled")
 Button/styles/focus = SubResource("kosong")
 Button/styles/hover = SubResource("btn_hover")
