@@ -33,15 +33,12 @@ func _ready() -> void:
 	%TombolLempar.pressed.connect(_aksi.bind("lempar"))
 	%TombolSembuh.pressed.connect(_aksi.bind("sembuh"))
 	%LabelNamaAlomani.text = nama_alomani.to_upper()
-	if not _pembeli.is_empty():
-		GameState.pasang_karakter(%AloBase, %AloBaju, %AloKepala, _pembeli, %AloAksesori)
-		# Alomani berwajah head_03 berubah ke wujud asli: Ambacong (aset Rakan)
-		var ambacong: bool = _pembeli["wajah_id"] == "head_03"
-		%AloAmbacong.visible = ambacong
-		if ambacong:
-			%Alomani.modulate = Color.WHITE
-		for n in [%AloBase, %AloBaju, %AloKepala, %AloAksesori]:
-			n.visible = not ambacong
+	# Semua Alomani di battle tampil dalam wujud asli: Ambacong (keputusan Abdan, aset Rakan).
+	# Sprite pembeli (base/baju/kepala) disembunyikan; tetap disimpan di scene kalau nanti mau dipakai lagi.
+	%AloAmbacong.visible = true
+	%Alomani.modulate = Color.WHITE
+	for n in [%AloBase, %AloBaju, %AloKepala, %AloAksesori]:
+		n.visible = false
 	%LabelLog.text = "%s menunjukkan wujud aslinya! Lawan pakai peralatan dapur!" % _pembeli.get("nama", "Pembeli")
 	_perbarui_hud()
 
