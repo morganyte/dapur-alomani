@@ -71,7 +71,7 @@ func _ready() -> void:
 		var s: Button = get_node("%%Slot%d" % (i + 1))
 		s.pressed.connect(_on_slot.bind(i))
 	_isi_poster()
-	Audio.putar_bgm("ambien")
+	Audio.putar_bgm("inspeksi")
 	GameState.reset_game()
 	_mulai_hari(1)
 
@@ -179,6 +179,7 @@ func _tampilkan_layar_akhir(f: Fase) -> void:
 			GameState.rupiah(GameState.uang), GameState.rupiah(GameState.TARGET_DEREK),
 			GameState.alomani_lolos, GameState.salah_tuduh]
 		%TombolAkhirUtama.text = "MAIN LAGI"
+	Audio.putar_bgm("ambien")
 	%LayarAkhir.visible = true
 	%LayarAkhir.modulate.a = 0.0
 	create_tween().tween_property(%LayarAkhir, "modulate:a", 1.0, 0.6)
@@ -267,6 +268,7 @@ func _mulai_battle(p: Dictionary) -> void:
 func _on_battle_selesai(menang: bool, p: Dictionary) -> void:
 	battle_aktif.queue_free()
 	battle_aktif = null
+	Audio.putar_bgm("inspeksi")
 	if menang:
 		GameState.uang += GameState.BONUS_KALAHKAN
 		statistik["dikalahkan"] += 1
@@ -296,6 +298,7 @@ func _on_lanjut() -> void:
 
 func _on_akhir_utama() -> void:
 	%LayarAkhir.visible = false
+	Audio.putar_bgm("inspeksi")
 	if fase == Fase.GAME_OVER:
 		GameState.ulang_hari()
 		_mulai_hari(GameState.hari)

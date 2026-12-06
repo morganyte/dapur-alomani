@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" path="res://art/battle/bang_jaka.png" id="e4"]
 [ext_resource type="Shader" path="res://shaders/glitch.gdshader" id="e5"]
 [ext_resource type="Texture2D" path="res://art/battle/ambacong.png" id="e6"]
+[ext_resource type="Texture2D" path="res://art/battle/ikon_wajan.png" id="e7"]
+[ext_resource type="Texture2D" path="res://art/prop/sambal.png" id="e8"]
+[ext_resource type="Texture2D" path="res://art/prop/nasi.png" id="e9"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 shader = ExtResource("e5")
@@ -284,6 +287,9 @@ text = "TombolPukul"
 theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3
+icon = ExtResource("e7")
+theme_override_constants/icon_max_width = 52
+theme_override_constants/h_separation = 8
 
 [node name="TombolLempar" type="Button" parent="PanelBawah/HBox"]
 unique_name_in_owner = true
@@ -292,6 +298,9 @@ text = "TombolLempar"
 theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3
+icon = ExtResource("e8")
+theme_override_constants/icon_max_width = 52
+theme_override_constants/h_separation = 8
 
 [node name="TombolSembuh" type="Button" parent="PanelBawah/HBox"]
 unique_name_in_owner = true
@@ -300,3 +309,6 @@ text = "TombolSembuh"
 theme_override_font_sizes/font_size = 15
 mouse_default_cursor_shape = 2
 size_flags_horizontal = 3
+icon = ExtResource("e9")
+theme_override_constants/icon_max_width = 52
+theme_override_constants/h_separation = 8
