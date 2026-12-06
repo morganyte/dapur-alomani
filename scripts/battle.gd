@@ -189,6 +189,7 @@ func _giliran_alomani() -> void:
 		tw.tween_property(%Alomani, "position:x", asal.x, 0.25)
 		await get_tree().create_timer(0.18).timeout
 	GameState.hp = maxi(GameState.hp - dmg, 0)
+	Audio.putar_sfx("alomani_mukul")
 	%LabelLog.text = "%s menyerang! -%d HP%s" % [nama_alomani, dmg, catatan]
 	_kena(%Player)
 	if GameState.hp <= 0:

@@ -20,6 +20,7 @@ const SFX := {
 	"kertas": ["res://audio/sfx/kertas.wav"],  # buka KTP / Rulebook
 	"sos": ["res://audio/sfx/sos_alarm.wav"],
 	"pukul": ["res://audio/sfx/pan_hit.wav"],
+	"alomani_mukul": ["res://audio/sfx/anomali_mukul.wav"],  # Alomani menyerang Bang Jaka
 	"heal": ["res://audio/sfx/heal_makan.wav"],
 	"mesin": ["res://audio/sfx/starter_mobil_rusak.wav"],  # prolog panel 2
 }

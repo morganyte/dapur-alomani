@@ -11,6 +11,12 @@ const BattleScene := preload("res://scenes/battle.tscn")
 const DEBUG := false  # true = tampilkan hitungan kesalahan (untuk testing). WAJIB false saat submit!
 
 const DAFTAR_BAHAN := ["Nasi", "Mie", "Telur", "Ayam", "Kecap", "Sambal"]
+## Wajan di atas kompor (aset Rakan): kosong, sedang masak mie, sedang masak nasi.
+const WAJAN := {
+	"kosong": preload("res://art/ui/wajan_kosong.png"),
+	"mie": preload("res://art/ui/wajan_mie.png"),
+	"nasi": preload("res://art/ui/wajan_nasi.png"),
+}
 const IKON_BAHAN := {
 	"Nasi": preload("res://art/prop/nasi.png"), "Mie": preload("res://art/prop/mie.png"),
 	"Telur": preload("res://art/prop/telur.png"), "Ayam": preload("res://art/prop/ayam.png"),
@@ -407,6 +413,12 @@ func _perbarui_piring() -> void:
 			s.icon = null
 			s.text = "-"
 	%LabelPiringInfo.text = "" if piring.size() < 3 else "Siap disajikan!"
+	if "Mie" in piring:
+		%GambarWajan.texture = WAJAN["mie"]
+	elif "Nasi" in piring:
+		%GambarWajan.texture = WAJAN["nasi"]
+	else:
+		%GambarWajan.texture = WAJAN["kosong"]
 	for nama in tombol_bahan:
 		_sorot_bahan(nama, false)
 

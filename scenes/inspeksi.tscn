@@ -474,11 +474,11 @@ offset_bottom = 714.0
 mouse_filter = 2
 
 [node name="GambarWajan" type="TextureRect" parent="Wajan"]
+unique_name_in_owner = true
 layout_mode = 1
-offset_left = 4.0
-offset_top = 44.0
-offset_right = 356.0
-offset_bottom = 175.0
+offset_left = -41.0
+offset_right = 366.0
+offset_bottom = 200.0
 mouse_filter = 2
 texture = ExtResource("wajan_kosong")
 expand_mode = 1
@@ -486,9 +486,9 @@ stretch_mode = 5
 
 [node name="LabelWajan" type="Label" parent="Wajan" unique_id=900660971]
 layout_mode = 1
-offset_top = 18.0
+offset_top = -4.0
 offset_right = 360.0
-offset_bottom = 44.0
+offset_bottom = 20.0
 theme_override_colors/font_color = Color(0.957, 0.945, 0.91, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.04, 1)
 theme_override_constants/outline_size = 5
@@ -500,16 +500,16 @@ theme_override_fonts/font = ExtResource("font_kapur")
 [node name="Slot" type="HBoxContainer" parent="Wajan" unique_id=933208615]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 72.0
-offset_top = 66.0
-offset_right = 288.0
-offset_bottom = 132.0
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 264.0
+offset_bottom = 86.0
 theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Slot1" type="Button" parent="Wajan/Slot" unique_id=422040745]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(66, 66)
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
@@ -528,7 +528,7 @@ theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="Slot2" type="Button" parent="Wajan/Slot" unique_id=1112571228]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(66, 66)
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
@@ -547,7 +547,7 @@ theme_override_fonts/font = ExtResource("font_nunito_bold")
 
 [node name="Slot3" type="Button" parent="Wajan/Slot" unique_id=1563559402]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(66, 66)
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
@@ -567,9 +567,9 @@ theme_override_fonts/font = ExtResource("font_nunito_bold")
 [node name="LabelPiringInfo" type="Label" parent="Wajan" unique_id=127030636]
 unique_name_in_owner = true
 layout_mode = 1
-offset_top = 172.0
+offset_top = 176.0
 offset_right = 360.0
-offset_bottom = 194.0
+offset_bottom = 198.0
 theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.04, 1)
 theme_override_constants/outline_size = 5
@@ -580,9 +580,9 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 40.0
-offset_top = 196.0
+offset_top = 200.0
 offset_right = 320.0
-offset_bottom = 262.0
+offset_bottom = 266.0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 20
 text = "SAJIKAN"
